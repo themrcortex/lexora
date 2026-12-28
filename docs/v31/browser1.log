@@ -1,0 +1,52 @@
+
+> lexora@1.0.0 test:e2e
+> playwright test --timeout=15000
+
+[WebServer] (node:6214) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:6232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/app.spec.mjs:36:3 › layout 390 (2.4s)
+  ✓  2 e2e/app.spec.mjs:36:3 › layout 820 (3.4s)
+  ✓  3 e2e/app.spec.mjs:36:3 › layout 1440 (2.9s)
+  ✓  4 e2e/app.spec.mjs:54:1 › offline exam (5.5s)
+  ✘  5 e2e/app.spec.mjs:79:1 › tools (4.0s)
+(node:7048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 e2e/app.spec.mjs:111:1 › axe (1.7s)
+  ✓  7 e2e/app.spec.mjs:119:1 › personal entry (3.4s)
+  ✓  8 e2e/app.spec.mjs:130:1 › school cutoff and independent progress (2.9s)
+
+
+  1) e2e/app.spec.mjs:79:1 › tools ─────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('article')
+    Expected substring: "0 / 1"
+    Error: strict mode violation: locator('article') resolved to 2 elements:
+        1) <article class="center">…</article> aka getByText('1 / 1نشان‌دارdemo0demo one')
+        2) <article>…</article> aka getByText('واژه‌های آمادهٔ یادگیری+ book')
+
+    Call log:
+      - Expect "toContainText" locator('article') with timeout 5000ms
+      - waiting for locator('article')
+
+
+      94 |   await p.getByText("ab0", { exact: true }).click();
+      95 |   await p.getByText("خوب").click();
+    > 96 |   await expect(p.locator("article")).toContainText("0 / 1");
+         |                                      ^
+      97 |   await p.goto("./#games");
+      98 |   await p.locator("select").selectOption("demo");
+      99 |   for (const mode of [
+        at /workspace/Lexora/e2e/app.spec.mjs:96:38
+
+    Error Context: test-results/app-tools/error-context.md
+
+  1 failed
+    e2e/app.spec.mjs:79:1 › tools ──────────────────────────────────────────────────────────────────
+  7 passed (28.5s)

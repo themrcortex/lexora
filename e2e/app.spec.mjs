@@ -1,3 +1,4 @@
+import { offline } from "./persistent.mjs";
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 const demo = Array.from({ length: 50 }, (_, i) => ({
@@ -51,11 +52,12 @@ for (const [width, height] of [
       await p.waitForSelector("html[lang=en]");
     }
   });
-test("offline exam", async ({ page: p, context: c }) => {
+offline("offline exam", async ({ page: p, context: c }) => {
   await setup(p);
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await c.setOffline(true);
   await p.goto("./#exams");
+  await p.locator("select").selectOption("demo");
   await p.locator("input").fill("5");
   await p.getByText(/جامع/).click();
   await p.getByText("yes", { exact: true }).click();
@@ -92,8 +94,9 @@ test("tools", async ({ page: p }) => {
   await p.goto("./#flashcards");
   await p.getByText("ab0", { exact: true }).click();
   await p.getByText("خوب").click();
-  await expect(p.locator("article")).toContainText("0 / 1");
+  await expect(p.locator("article.center")).toContainText("0 / 1");
   await p.goto("./#games");
+  await p.locator("select").selectOption("demo");
   for (const mode of [
     "Word Builder",
     "Word Match",
@@ -127,12 +130,17 @@ test("personal entry", async ({ page: p }) => {
 });
 test("school cutoff and independent progress", async ({ page: p }) => {
   await p.goto("./#lessons");
-  await p.locator(".hero select").selectOption("47");
+  await p.goto("./#settings");
+  await p.getByLabel("Last page").selectOption("47");
+  await p.goto("./#lessons");
   await expect(p.locator("article[id]")).toHaveCount(11);
-  await p.getByText("مطالعه کردم", { exact: true }).first().click();
-  await expect(p.locator(".hero h2")).toContainText("1 / 11");
+  await p.locator("article[id] a").first().click();
+  await p.getByText("مطالعه کردم", { exact: true }).click();
+  await p.waitForSelector("button[aria-pressed=true]");
+  await p.goto("./#lessons");
+  await expect(p.locator(".panel b")).toContainText("1 / 11");
   await p.reload();
-  await expect(p.locator(".hero h2")).toContainText("1 / 11");
+  await expect(p.locator(".panel b")).toContainText("1 / 11");
   await p.goto("./#workbook");
   await expect(p.getByText("Simple sentences", { exact: true })).toBeVisible();
   await expect(p.getByText("Gerunds", { exact: true })).toHaveCount(0);

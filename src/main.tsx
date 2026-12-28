@@ -1,104 +1,172 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  House,
-  BookOpen,
-  Layers,
-  Timer,
-  Menu,
-  ArrowUpRight,
-  AudioLines,
-} from "lucide-react";
-import { Slot } from "@radix-ui/react-slot";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-import "@fontsource/vazirmatn/arabic-400.css";
-import "@fontsource/inter/latin-400.css";
-import "./design/style.css";
+import { SidebarSimple, Translate, Gear } from "@phosphor-icons/react";
+import { routes, img, NavLink, cn } from "./app/nav";
 import { useStore } from "./db";
+import "@fontsource/vazirmatn/arabic-400.css";
+import "@fontsource/vazirmatn/arabic-700.css";
+import "@fontsource/vazirmatn/arabic-900.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "./design/style.css";
 const Page = React.lazy(() => import("./features"));
-export const routes = Object.fromEntries(
-  "dashboard خانه|lessons درس‌ها|flashcards کارت‌ها|focus تمرکز|menu بیشتر|exams آزمون|dictionary فرهنگ|games بازی|notes یادداشت|mistakes اشتباهات|analytics گزارش|settings تنظیمات|vocabulary واژگان|grammar دستور|reading خواندن|listening شنیدن|writing نوشتن|conversation مکالمه|workbook کار|pronunciation تلفظ|lesson/topic مبحث|exam/session جلسه|results نتیجه"
-    .split("|")
-    .map((s) => s.split(" ")),
-);
-const icons = [House, BookOpen, Layers, Timer, Menu];
-export const go = (r: string) => (location.hash = r);
 function App() {
-  const [s, save, error] = useStore();
-  const [hash, set] = useState(location.hash);
+  const [s, save, error] = useStore(),
+    [hash, H] = useState(location.hash),
+    [small, S] = useState(false),
+    [online, O] = useState(navigator.onLine);
+  const [path, id] = hash.slice(1).split(":"),
+    r = Object.hasOwn(routes, path) ? path : "dashboard",
+    en = s.en,
+    t = (a: string, b: string) => (en ? b : a);
+  const motion =
+    s.motion &&
+    s.theme !== "focus" &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    r !== "focus";
+  const main = useRef<HTMLElement>(null);
   useEffect(() => {
-    window.onhashchange = () => {
-      set(location.hash);
+    const update = () => {
+      H(location.hash);
       scrollTo(0, 0);
       window.speechSynthesis?.cancel();
     };
+    window.onhashchange = update;
+    window.ononline = window.onoffline = () => O(navigator.onLine);
     return () => {
-      window.onhashchange = null;
+      window.onhashchange = window.ononline = window.onoffline = null;
     };
   }, []);
-  const r = hash.slice(1) || "dashboard",
-    en = s.en,
-    t = (a: string, b: string) => (en ? b : a);
-  document.documentElement.lang = en ? "en" : "fa";
-  document.documentElement.dir = en ? "ltr" : "rtl";
-  const motion =
-    s.motion && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const link = (k: string, i: number) => {
-    const I = icons[i] || ArrowUpRight;
-    return (
-      <Slot
-        key={k}
-        className={twMerge(
-          clsx("flex items-center gap-2", r === k && "selected"),
-        )}
-      >
-        <a href={"#" + k}>
-          <I size={20} />
-          {t(routes[k], k)}
-        </a>
-      </Slot>
-    );
-  };
+  useLayoutEffect(() => {
+    document.documentElement.dir = en ? "ltr" : "rtl";
+    document.documentElement.lang = en ? "en" : "fa";
+  }, [en]);
+  useEffect(() => {
+    let alive = true,
+      stop = () => {};
+    if (motion)
+      Promise.all([
+        import("gsap"),
+        import("gsap/Flip"),
+        import("gsap/MorphSVGPlugin"),
+      ]).then(([{ gsap }, { Flip }, { MorphSVGPlugin }]) => {
+        if (!alive) return;
+        gsap.registerPlugin(Flip, MorphSVGPlugin);
+        const ctx = gsap.context(() => {
+          gsap
+            .timeline()
+            .from(main.current, {
+              y: 13,
+              opacity: 0.65,
+              duration: 0.46,
+              ease: "power3.out",
+            })
+            .from(
+              ".navlink.selected svg",
+              { scale: 0.65, duration: 0.36, ease: "back.out(1.6)" },
+              0,
+            );
+          const blob = document.querySelector(".blob path");
+          if (blob)
+            gsap.to(blob, {
+              morphSVG: "M10 55 C-5 5 82 -18 95 35 C118 93 29 120 10 55Z",
+              duration: 0.65,
+            });
+        });
+        const onPress = (e: PointerEvent) => {
+          const a = (e.target as Element).closest("button,a");
+          if (a)
+            gsap.fromTo(
+              a,
+              { scaleX: 1.04, scaleY: 0.91 },
+              {
+                scale: 1,
+                duration: 0.31,
+                clearProps: "transform",
+                ease: "back.out(2)",
+                overwrite: true,
+              },
+            );
+        };
+        document.addEventListener("pointerdown", onPress);
+        stop = () => {
+          ctx.revert();
+          document.removeEventListener("pointerdown", onPress);
+        };
+      });
+    return () => {
+      alive = false;
+      stop();
+    };
+  }, [hash, motion, small, s.theme]);
+  const nav = (k: string) => <NavLink key={k} {...{ k, r, en }} />;
   return (
-    <div data-theme={s.theme} className={motion ? "motion" : ""}>
+    <div
+      data-theme={s.theme}
+      className={cn("shell", small && "compact", motion && "motion")}
+    >
       <nav>
-        <strong dir="ltr">
-          <AudioLines /> Lexora
-        </strong>
-        {Object.keys(routes).slice(0, 5).map(link)}
-      </nav>
-      <main>
-        <header>
-          <span dir="ltr">VISION 2　 /　 ۱۴۰۵</span>
+        <div className="brand" dir="ltr">
+          <img alt="" src={img("idle")} />
+          <span>Lexora</span>
+        </div>
+        {["dashboard", "lessons", "flashcards", "focus", "menu"].map(nav)}
+        <aside>
+          <small>{t("تمرین و مرور", "Practice")}</small>
+          {[
+            "exams",
+            "games",
+            "dictionary",
+            "notes",
+            "analytics",
+            "settings",
+          ].map(nav)}
           <button
-            onClick={() =>
-              save((d) => {
-                d.en = !en;
-              })
-            }
+            aria-label={t("تغییر عرض منو", "Toggle sidebar")}
+            onClick={() => S(!small)}
           >
-            {en ? "فارسی" : "EN"}
+            <SidebarSimple size={23} weight="duotone" />
           </button>
+        </aside>
+      </nav>
+      <main ref={main} data-skill={r}>
+        <header>
+          <div>
+            <small dir="ltr">LEXORA　·　VISION 2</small>
+            <h1>
+              {r === "dashboard"
+                ? t("سلام، آماده‌ای؟", "Ready to learn?")
+                : routes[r][en ? 2 : 1]}
+            </h1>
+          </div>
+          <div className="row">
+            <a className="xp" href="#analytics" dir="ltr">
+              <img alt="" src={img("XP")} />
+              {s.rewards.length * 10} XP
+            </a>
+            <button
+              onClick={() =>
+                save((d) => {
+                  d.en = !en;
+                })
+              }
+            >
+              <Translate weight="duotone" />
+              {en ? "فا" : "EN"}
+            </button>
+            <a
+              aria-label={t("تنظیمات", "Settings")}
+              href="#settings"
+              className="gear"
+            >
+              <Gear size={23} weight="duotone" />
+            </a>
+          </div>
         </header>
-        <h1>{t(routes[r] || "خانه", r)}</h1>
-        <small>
-          {t(
-            "چاپ دهم ۱۴۰۵ • بارم نوبت اول تأیید نشده است",
-            "1405 edition • First-term marks unverified",
-          )}
-        </small>
+        {!online && <small>{t("آفلاین", "Offline")}</small>}
         {error && <p role="alert">{error}</p>}
-        <React.Suspense fallback="…">
-          <Page key={r} {...{ r, s, save, t, motion }} />
+        <React.Suspense fallback={<progress />}>
+          <Page key={hash} {...{ s, save, r, t, motion, id }} />
         </React.Suspense>
-        {["dashboard", "menu"].includes(r) && (
-          <section>
-            {Object.keys(routes)
-              .slice(5, -3)
-              .map((k, i) => link(k, i + 5))}
-          </section>
-        )}
       </main>
     </div>
   );
@@ -110,7 +178,7 @@ class Safe extends React.Component<{ children: React.ReactNode }> {
   }
   render() {
     return this.state.failed ? (
-      <a href="/">بازگشت / Reload</a>
+      <a href="./">بازگشت / Reload</a>
     ) : (
       this.props.children
     );

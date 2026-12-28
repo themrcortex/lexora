@@ -1,4 +1,5 @@
 import { z } from "zod";
+z.config({ jitless: true });
 export const cats = [
   "grammar",
   "vocabulary",
@@ -42,7 +43,7 @@ export const item = z
     ipa: text.optional(),
     example: text.optional(),
     sourceRefs: z.array(text).default([]),
-    reviewStatus: z.literal("personal").default("personal"),
+    reviewStatus: z.enum(["personal", "author"]).default("personal"),
   })
   .strict()
   .refine(

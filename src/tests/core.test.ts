@@ -67,3 +67,75 @@ it("edition map and first term gate", () => {
   }
   expect(map.termScope).toBe("UNVERIFIED");
 });
+it("v2 fixture preserves personal ids, intervals and unfinished answers", () => {
+  const q = item.parse({
+    id: "qlegacy",
+    lesson: "demo",
+    topicId: "demo",
+    category: "mixed",
+    type: "blank",
+    stem: "demo",
+    correctAnswer: "yes",
+    explanationFa: "demo",
+    difficulty: "medium",
+  });
+  const legacy = {
+    ...initial,
+    version: 2,
+    bank: [q],
+    cards: { qlegacy: { ...schedule(undefined, 4, 0), star: true } },
+    sessions: [
+      {
+        id: "old",
+        keys: [q.id],
+        seed: 123,
+        flags: [q.id],
+        answers: { qlegacy: "yes" },
+        end: 500,
+        self: {},
+        done: 0,
+        practice: false,
+      },
+    ],
+  };
+  const round = parse(JSON.parse(JSON.stringify(parse(legacy))));
+  expect(round.cards.qlegacy.due).toBe(day);
+  expect(round.sessions).toEqual(legacy.sessions);
+  expect(round.bank).toEqual([q]);
+  expect(() => parse({ ...legacy, bank: [] })).toThrow();
+});
+import { library } from "../content/library";
+import { teaching } from "../content/teaching";
+it("scores all 600 authored items, with explicit open exceptions", () => {
+  expect(library).toHaveLength(600);
+  expect(teaching).toHaveLength(map.topics.length);
+  for (const q of library) {
+    expect(correct(q, q.correctAnswer)).toBe(q.type === "open" ? null : true);
+    expect(correct(q, "")).toBe(q.type === "open" ? null : false);
+    for (const o of q.options)
+      expect(correct(q, o)).toBe(o === q.correctAnswer);
+  }
+});
+it("delayed retention, contradictory answers and repeated events", () => {
+  const rows = [
+    { id: "one", time: 0, ok: true, hard: false },
+    { id: "one", time: day + 1, ok: false, hard: false },
+  ];
+  const x = mastery(rows, 2, day + 2);
+  expect(x.score).toBe(33);
+  expect(x.confidence).toBe(20);
+  expect(mastery(rows, 2, day * 90).confidence).toBeLessThan(20);
+  const d = parse(initial);
+  award(d, "demo", day - 1);
+  award(d, "demo", day);
+  award(d, "demo", day);
+  expect(d.rewards.length).toBe(2);
+});
+it("rejects invalid restore and mixed source shadowing", () => {
+  const v = parse(initial);
+  expect(() => parse({ ...v, extra: 1 })).toThrow();
+  expect(() =>
+    parse({ ...v, bank: [{ ...library[0], reviewStatus: "personal" }] }),
+  ).toThrow();
+  expect(parse(JSON.parse(JSON.stringify(v)))).toEqual(v);
+});

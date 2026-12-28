@@ -1,0 +1,32 @@
+
+> lexora@1.0.0 test:e2e
+> playwright test --timeout=40000
+
+[WebServer] (node:12426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:12476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓   1 e2e/app.spec.mjs:36:3 › layout 390 (7.2s)
+  ✓   2 e2e/app.spec.mjs:36:3 › layout 820 (3.2s)
+  ✓   3 e2e/app.spec.mjs:36:3 › layout 1440 (3.2s)
+  ✘   4 e2e/app.spec.mjs:54:1 › offline exam (40.5s)
+(node:13776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓   5 e2e/app.spec.mjs:79:1 › tools (23.3s)
+  ✓   6 e2e/app.spec.mjs:111:1 › axe (5.1s)
+  ✓   7 e2e/app.spec.mjs:119:1 › personal entry (8.3s)
+  ✓   8 e2e/app.spec.mjs:130:1 › school cutoff and independent progress (10.2s)
+  ✓   9 e2e/flow.spec.mjs:8:1 › actual topic to 5 answers, reload, mistakes and review (12.3s)
+  ✓  10 e2e/flow.spec.mjs:36:1 › bundled 50 timed answers and resume (5.0s)
+  ✓  11 e2e/flow.spec.mjs:54:1 › dictionary no-match, local audio, keyboard flip, persisted due (5.2s)
+  ✓  12 e2e/flow.spec.mjs:78:1 › four games score once each (8.4s)
+  ✓  13 e2e/flow.spec.mjs:98:1 › navigation and settings persistence, invalid import retains notes (11.0s)
+  ✘  14 e2e/flow.spec.mjs:135:1 › rapid deep links, focus restoration, blocked simulation (6.5s)
+(node:15922) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

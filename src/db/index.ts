@@ -1,3 +1,4 @@
+import { ids as builtin } from "../content/library";
 import { openDB } from "idb";
 import { z } from "zod";
 import { bank } from "../content";
@@ -10,17 +11,21 @@ const n = z.number().int().nonnegative(),
 const session = z.object({
   id: str,
   seed: n,
+  position: n.optional(),
   keys: ids.min(1),
   answers: dict(str),
   flags: ids,
   self: dict(z.boolean()),
   end: n,
   practice: z.boolean(),
+  workbook: z.boolean().optional(),
   done: n,
 });
 const schema = z
   .object({
-    version: z.literal(2),
+    version: z.literal(3),
+    current: str.default(""),
+    work: ids.default([]),
     rev: n,
     en: z.boolean(),
     motion: z.boolean(),
@@ -53,12 +58,17 @@ const schema = z
   })
   .strict()
   .refine((s) => {
-    const keys = new Set(s.bank.map((q) => q.id));
+    if (s.bank.some((q) => builtin.has(q.id) || q.reviewStatus !== "personal"))
+      return false;
+    const keys = new Set([...builtin, ...s.bank.map((q) => q.id)]);
     return (
       Object.keys(s.cards).every((k) => keys.has(k)) &&
       s.sessions.every(
         (x, i) =>
           (x.done || i === s.sessions.length - 1) &&
+          (x.position ?? 0) < x.keys.length &&
+          x.flags.every((k) => x.keys.includes(k)) &&
+          Object.keys(x.self).every((k) => x.keys.includes(k)) &&
           new Set(x.keys).size === x.keys.length &&
           x.keys.every((k) => keys.has(k)) &&
           Object.keys(x.answers).every((k) => x.keys.includes(k)),
@@ -68,7 +78,9 @@ const schema = z
   });
 export type State = z.infer<typeof schema>;
 export const initial: State = {
-  version: 2,
+  version: 3,
+  current: "",
+  work: [],
   rev: 0,
   en: false,
   motion: true,
@@ -86,8 +98,9 @@ export const initial: State = {
 };
 export const parse = (v: unknown) =>
   schema.parse(
-    z.object({ version: z.literal(1) }).safeParse(v).success
-      ? { ...(v as object), version: 2, scope: "" }
+    z.object({ version: z.union([z.literal(1), z.literal(2)]) }).safeParse(v)
+      .success
+      ? { scope: "", ...(v as object), version: 3 }
       : v,
   );
 export type Save = (fn: (d: State) => void) => Promise<boolean>;

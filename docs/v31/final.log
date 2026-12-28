@@ -1,0 +1,92 @@
+npm ci
+
+added 152 packages in 8s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit=0
+npm run lint
+
+> lexora@1.0.0 lint
+> prettier --check src
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+npm run typecheck
+
+> lexora@1.0.0 typecheck
+> tsc
+
+exit=0
+npm run validate:content
+
+> lexora@1.0.0 validate:content
+> node validate.mjs
+
+grammar 180
+vocabulary 150
+reading 90
+writing 60
+listening 60
+mixed 60
+topics 33 keys { '0': 129, '1': 141, '2': 100, '3': 95 }
+pairs over 85% token overlap (includes shared passages) 142 term: UNVERIFIED teacher review: absent
+exit=0
+npm test
+
+> lexora@1.0.0 test
+> vitest run src
+
+
+ RUN  v3.2.7 /workspace/Lexora
+
+ ✓ src/tests/core.test.ts (12 tests) 48ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  06:50:46
+   Duration  602ms (transform 94ms, setup 0ms, collect 252ms, tests 48ms, environment 0ms, prepare 115ms)
+
+exit=0
+npm run build
+
+> lexora@1.0.0 build
+> tsc && vite build && node sw.mjs
+
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 4699 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  0.60 kB │ gzip:   0.38 kB
+dist/assets/plus-jakarta-sans-latin-700-normal-aUNw9DEH.woff2   12.28 kB
+dist/assets/vazirmatn-arabic-400-normal-p0_29uNc.woff2          19.44 kB
+dist/assets/vazirmatn-arabic-900-normal-ONQlUE5W.woff2          19.48 kB
+dist/assets/vazirmatn-arabic-700-normal-Bk54OtzH.woff2          20.08 kB
+dist/assets/index-DOXaboVM.css                                  14.48 kB │ gzip:   4.52 kB
+dist/assets/MorphSVGPlugin-DYq9HZ-5.js                          20.20 kB │ gzip:   9.35 kB
+dist/assets/Flip-KYQxftgY.js                                    24.52 kB │ gzip:   9.46 kB
+dist/assets/gsap-BmURElnN.js                                    70.86 kB │ gzip:  27.82 kB
+dist/assets/features-QjNE9m3V.js                                74.79 kB │ gzip:  26.11 kB
+dist/assets/index-Bfij0Mmq.js                                  765.03 kB │ gzip: 162.90 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.07s
+exit=0

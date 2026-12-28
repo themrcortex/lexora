@@ -1,0 +1,29 @@
+{
+  "errors": [],
+  "requests": [],
+  "reports": {
+    "dashboard": [],
+    "menu": [],
+    "lessons": [],
+    "flashcards": [],
+    "focus": [],
+    "exams": [],
+    "dictionary": [],
+    "games": [],
+    "notes": [],
+    "mistakes": [],
+    "analytics": [],
+    "settings": [],
+    "vocabulary": [],
+    "grammar": [],
+    "reading": [],
+    "listening": [],
+    "writing": [],
+    "conversation": [],
+    "workbook": [],
+    "pronunciation": [],
+    "results": [],
+    "lesson/topic:v2-1-6": [],
+    "exam/session": []
+  }
+}
