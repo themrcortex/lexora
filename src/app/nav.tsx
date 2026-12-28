@@ -21,7 +21,7 @@ import {
   Microphone,
   CheckCircle,
   type Icon,
-} from "@phosphor-icons/react";
+} from "./icons";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { Slot } from "@radix-ui/react-slot";
@@ -29,6 +29,7 @@ export const cn = (...s: (string | boolean)[]) => twMerge(clsx(s));
 const data: [string, string, string, Icon, string?][] = [
   ["dashboard", "خانه", "Home", House, "welcome"],
   ["lessons", "درس‌ها", "Lessons", Books, "path"],
+  ["books", "کتابخانه", "Library", Books, "reading-lexi"],
   ["flashcards", "فلش‌کارت", "Flashcards", Cards],
   ["focus", "تمرکز", "Focus", Timer],
   ["menu", "ابزارها", "Explore", SquaresFour, "onboarding"],
@@ -55,7 +56,7 @@ export const routes = Object.fromEntries(data.map((row) => [row[0], row]));
 export const go = (r: string) => (location.hash = r);
 export const img = (k: string) => "./clay/" + (routes[k]?.[4] || k) + ".webp";
 export const groups = [
-  "lessons grammar vocabulary reading listening writing conversation pronunciation workbook",
+  "books lessons grammar vocabulary reading listening writing conversation pronunciation workbook",
   "flashcards exams games mistakes results",
   "dictionary notes focus analytics settings",
 ];

@@ -1,0 +1,68 @@
+[
+  [
+    1,
+    24,
+    "Languages of the World",
+    "زبان مادری و زبان بین‌المللی",
+    "برای مقایسهٔ زبان‌ها، تعداد گویشوران بومی را از تعداد زبان‌آموزان جدا کن. اعداد متن به دورهٔ گزارش کتاب مربوط‌اند. برای پرسشی دربارهٔ خطر نابودی، دنبال تعداد بسیار کم گویشوران بگرد.",
+    "At our school, only nine children speak Luma at home, yet sixty are learning it in a club. The club records stories from grandparents. A long list of learners can hide the fact that few families still use the language every day.",
+    "How many children use Luma at home?",
+    "nine|9|nine children|9 children",
+    "عدد ۹ به خانه مربوط است و ۶۰ تعداد اعضای در حال یادگیری را نشان می‌دهد. عبارت at home دامنهٔ پاسخ را تعیین می‌کند."
+  ],
+  [
+    1,
+    10,
+    "Learning beyond school",
+    "تمرین بیرون کلاس",
+    "در کتاب کار مثال‌های تمرین مستقل را به سه دستهٔ خواندن، استفاده از فرهنگ لغت و نام‌گذاری اشیا تقسیم کن. برای هر توصیه یک دلیل عملی بنویس.",
+    "Every morning, Tara puts three English labels on kitchen objects. At night, she removes the labels and tries to name each item. She checks a dictionary only after her first attempt. This gives her a chance to remember words without help.",
+    "How many labels does Tara use each morning?",
+    "three|3|three labels|3 labels",
+    "سه برچسب مربوط به هر صبح است. قید only after نشان می‌دهد مراجعه به فرهنگ لغت مرحلهٔ بعدی است."
+  ],
+  [
+    2,
+    58,
+    "A healthier life",
+    "برنامهٔ سلامت",
+    "در مرور سریع، نقش هر بند را تشخیص بده. بررسی وضعیت جسمی، عادت‌ها و سلامت روان سه محور جدا هستند. به تغییر موضوع پس از however دقت کن.",
+    "Roya has walked to school since April. At first she tried to walk very fast, but she soon felt tired. Now she walks with a friend at a comfortable pace. The two friends also talk about their day, so the walk helps them relax.",
+    "When did Roya start walking to school?",
+    "April|in April|since April",
+    "پس از since نقطهٔ شروع می‌آید. April زمان شروع است. مدت را با for بیان می‌کنیم."
+  ],
+  [
+    2,
+    27,
+    "Technology and habits",
+    "فناوری و زندگی روزانه",
+    "در کتاب کار ابتدا مزایای فناوری، سپس پیامدهای استفادهٔ نادرست را مشخص کن. بین دسترسی سریع به اطلاعات و انزوای اجتماعی تمایز بگذار.",
+    "A class used a messaging app to share homework. Answers arrived quickly, but some students stayed online through dinner. The class agreed to stop sending messages after seven. In a week, families reported fewer interruptions.",
+    "After what time did the class stop sending messages?",
+    "seven|7|7:00|seven o’clock|7 pm|7 p.m.",
+    "عبارت after seven زمان پایان ارسال پیام را مشخص می‌کند. یک هفته زمان مشاهدهٔ نتیجه است."
+  ],
+  [
+    3,
+    90,
+    "Art, culture and society",
+    "هنر و هویت",
+    "در هر بند مرجع ضمیر را مشخص کن. سپس رابطهٔ صنایع دستی با محیط، ارزش‌ها و هویت سازندگان را توضیح بده. یک نمونهٔ محلی برای این رابطه پیدا کن.",
+    "A potter in a mountain village paints a blue river on each bowl. Her grandmother once carried water from that river. Visitors admire the colors, but the potter says they also tell a family story. Without the story, the pattern is only a pretty line.",
+    "What does the potter paint on each bowl?",
+    "a blue river|a river|blue river|river",
+    "فعل paint مفعول می‌خواهد. رودخانه چیزی است که نقاشی می‌شود و کاسه محل نقش است."
+  ],
+  [
+    3,
+    46,
+    "Cultures and lifestyles",
+    "شناخت تفاوت‌های فرهنگی",
+    "در کتاب کار، نشانه‌های قابل مشاهدهٔ فرهنگ را از باورها و ارزش‌ها جدا کن. ابتدا به عادت خودت فکر کن و بعد رفتار دیگران را در موقعیت خودش بررسی کن.",
+    "During an exchange visit, Daniel noticed that his host waited before opening a gift. At home, Daniel usually opened gifts immediately. Instead of assuming the host was disappointed, he asked politely. Waiting was a way to show respect.",
+    "What did waiting express in the host’s family?",
+    "respect|politeness|a sign of respect",
+    "در جملهٔ آخر، انتظار نشانهٔ احترام است. disappointed حدس اولیه است و با پاسخ میزبان رد می‌شود."
+  ]
+]

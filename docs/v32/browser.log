@@ -1,0 +1,33 @@
+
+> lexora@1.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:20311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 1 worker
+
+(node:20319) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/app.spec.mjs:37:3 › layout 390 (2.8s)
+  ✓   2 e2e/app.spec.mjs:37:3 › layout 820 (2.4s)
+  ✓   3 e2e/app.spec.mjs:37:3 › layout 1440 (2.1s)
+  ✓   4 e2e/app.spec.mjs:55:1 › offline exam (4.9s)
+  ✓   5 e2e/app.spec.mjs:80:1 › tools (5.7s)
+  ✓   6 e2e/app.spec.mjs:112:1 › axe (1.9s)
+  ✓   7 e2e/app.spec.mjs:120:1 › personal entry (2.7s)
+  ✓   8 e2e/app.spec.mjs:131:1 › school cutoff and independent progress (2.4s)
+  ✓   9 e2e/books.spec.mjs:3:1 › local book import, select, persistence, word pages and deletion (3.8s)
+  ✓  10 e2e/books.spec.mjs:21:1 › answer variants, audio and grammar (2.4s)
+  ✓  11 e2e/books.spec.mjs:32:42 › timed exam تستی (1.3s)
+  ✓  12 e2e/books.spec.mjs:32:42 › timed exam پاسخ کوتاه (2.7s)
+  ✓  13 e2e/flow.spec.mjs:9:1 › actual topic to 5 answers, reload, mistakes and review (8.4s)
+  ✓  14 e2e/flow.spec.mjs:37:1 › bundled 50 timed answers and resume (4.5s)
+  ✓  15 e2e/flow.spec.mjs:55:1 › dictionary no-match, local audio, keyboard flip, persisted due (3.8s)
+  ✓  16 e2e/flow.spec.mjs:79:1 › four games score once each (4.4s)
+  ✓  17 e2e/flow.spec.mjs:99:1 › navigation and settings persistence, invalid import retains notes (7.5s)
+  ✓  18 e2e/flow.spec.mjs:136:1 › rapid deep links, focus restoration, blocked simulation (3.5s)
+  ✓  19 e2e/flow.spec.mjs:162:1 › installed cache includes speech and manifest, offline topic survives cold reload (2.7s)
+  ✓  20 e2e/flow.spec.mjs:194:1 › keyboard, formula and deep link fallback (1.7s)
+
+  20 passed (1.2m)

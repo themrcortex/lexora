@@ -5,7 +5,7 @@ import { shuffle, schedule, remaining } from "../engines";
 import { award } from "../db";
 import { img } from "../app/nav";
 import speech from "../content/speech.json";
-import { SpeakerHigh, Star, ArrowsLeftRight } from "@phosphor-icons/react";
+import { SpeakerHigh, Star, ArrowsLeftRight } from "../app/icons";
 export const available = () =>
   window.speechSynthesis
     ?.getVoices()

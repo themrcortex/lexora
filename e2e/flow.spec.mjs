@@ -182,7 +182,7 @@ offline(
     });
     expect(data.display).toBe("standalone");
     expect(data.icons).toBeGreaterThanOrEqual(2);
-    expect(data.audio).toBe(180);
+    expect(data.audio).toBe(195);
     await c.setOffline(true);
     await p.reload();
     await p.getByLabel("پخش دوباره").click();

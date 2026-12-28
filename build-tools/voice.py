@@ -14,6 +14,8 @@ for q in json.load(open('bank.json')):
  for key in ['audioRef','lemma','example']:
   if key in q:data[q[key]]=q['id']+'-'+key
 for i,t in enumerate(['thirteen, thirty, fourteen, forty, fifteen, fifty','Please turn off the light. Wake up now.','If you call, I will answer.']):data[t]='stress'+str(i)
+for key,pos in [("readers",5),("dialogs",3)]:
+ for i,row in enumerate(json.load(open("src/content/"+key+".json"))):data[row[pos]]=key+str(i)
 for t,name in data.items():
  with wave.open('public/speech/'+name+'.wav','wb') as out:
   out.setparams((1,2,sr,0,'NONE',''));a=t.encode();assert lib.espeak_Synth(a,len(a)+1,0,1,0,1,None,None)==0

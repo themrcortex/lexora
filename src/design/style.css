@@ -855,3 +855,202 @@ summary,
 a {
   scroll-margin-bottom: 120px;
 }
+.shell {
+  --shadow: inset 0 2px 2px var(--edge), 0 3px 7px var(--shade);
+  --shade: #33256817;
+}
+.shell[data-theme="light"] {
+  --bg: #f6f6fb;
+  --paper: #fdfdff;
+  --surface: #eeebff;
+  --purple: #5238b7;
+  --ink: #221f31;
+  --hint: #59566c;
+  --rim: #dcdbe8;
+}
+.shell .hero {
+  background: linear-gradient(125deg, #ddd7ff, #eceaff);
+  box-shadow: none;
+  border-radius: 26px;
+}
+.hero .mascot {
+  width: 44%;
+  max-width: 245px;
+}
+.daily {
+  background: linear-gradient(150deg, #8064ed, #5b40c7);
+  box-shadow: 0 4px 10px var(--shade);
+}
+.quick .tile {
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+}
+.quick .tile img {
+  width: clamp(54px, 8vw, 95px);
+  max-width: 95%;
+}
+.tile img,
+.art {
+  width: 96px;
+  filter: none;
+}
+h1,
+h2,
+h3,
+.tile {
+  font-weight: 700;
+}
+article,
+.panel,
+.quick {
+  box-shadow: none;
+  border: 1px solid var(--rim);
+  border-radius: 22px;
+}
+article article {
+  border: 0;
+  border-top: 1px solid var(--rim);
+  border-radius: 0;
+  padding-inline: 0;
+}
+input,
+textarea,
+select {
+  box-shadow: none;
+  background: var(--paper);
+  border: 1px solid var(--hint);
+  border-radius: 14px;
+  margin-inline: 0;
+}
+select {
+  appearance: auto;
+  line-height: normal;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.actions,
+.pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 10px;
+  align-items: stretch;
+  margin-block: 16px;
+}
+.actions > * {
+  margin: 0;
+  justify-content: center;
+  text-align: center;
+}
+.actions label {
+  display: grid;
+  text-align: start;
+  align-content: start;
+}
+.actions input {
+  width: 100%;
+}
+.pill,
+.lessonlink {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  min-height: 46px;
+  color: var(--purple);
+  font-weight: 700;
+}
+.pill {
+  background: var(--surface);
+  border-radius: 18px;
+}
+.lessonlink {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.poster {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 6%;
+  background: linear-gradient(115deg, #c7bcff, #ebe6ff);
+  color: #242040;
+  border-radius: 26px;
+  margin-block: 16px 24px;
+  font-size: clamp(21px, 3vw, 32px);
+}
+.poster .lessonlink {
+  display: flex;
+  font-size: 15px;
+  color: #33256c;
+  padding-inline: 0;
+}
+.poster img {
+  width: 42%;
+  max-height: 185px;
+  object-fit: contain;
+}
+[data-skill="grammar"] .poster,
+[data-skill="reading"] .poster,
+[data-skill="books"] .poster {
+  background: linear-gradient(140deg, #83e0d9, #d4f7ed);
+}
+[data-skill="listening"] .poster,
+[data-skill="writing"] .poster,
+[data-skill="exams"] .poster {
+  background: linear-gradient(140deg, #ffcfa1, #ffe8dc);
+}
+.pages,
+.wordlist,
+pre {
+  max-height: 53vh;
+  overflow: auto;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 2;
+}
+.pages button {
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions > * {
+    padding-inline: 6px;
+  }
+  .quick .tile {
+    font-size: 13px;
+  }
+  .quick {
+    gap: 4px;
+  }
+  .poster img {
+    height: 125px;
+  }
+}
+.daily.mint {
+  background: linear-gradient(130deg, #93ece0, #c9f8ec);
+  color: #144343;
+}
+.actions.levels {
+  grid-template-columns: repeat(3, 1fr);
+}
+.booktabs .pill {
+  background: var(--paper);
+}
+.actions > :last-child:nth-child(odd):not(:only-child) {
+  justify-self: stretch;
+}
+@media (max-width: 520px) {
+  .actions:not(.levels) > :last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}

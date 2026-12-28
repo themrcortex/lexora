@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { SidebarSimple, Translate, Gear } from "@phosphor-icons/react";
+import { SidebarSimple, Translate, Gear } from "./app/icons";
 import { routes, img, NavLink, cn } from "./app/nav";
 import { useStore } from "./db";
 import "@fontsource/vazirmatn/arabic-400.css";
@@ -131,7 +131,6 @@ function App() {
       <main ref={main} data-skill={r}>
         <header>
           <div>
-            <small dir="ltr">LEXORA　·　VISION 2</small>
             <h1>
               {r === "dashboard"
                 ? t("سلام، آماده‌ای؟", "Ready to learn?")

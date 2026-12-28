@@ -11,7 +11,9 @@ export function shuffle<T>(list: T[], seed: number) {
 export const correct = (q: Q, v = "") =>
   q.type === "open"
     ? null
-    : [q.correctAnswer, ...q.acceptedVariants].some((a) => norm(a) === norm(v));
+    : [q.correctAnswer, ...q.acceptedVariants].some(
+        (a) => answerKey(a) === answerKey(v),
+      );
 export const day = 86400000;
 export function schedule(
   c = { ease: 2.5, count: 0, interval: 0, lapses: 0 },
@@ -76,4 +78,16 @@ export function near(a: string, b: string) {
     a.slice(i + Number(a.length >= b.length)) ===
     b.slice(i + Number(b.length >= a.length))
   );
+}
+
+export function answerKey(text: string) {
+  return norm(
+    text
+      .normalize("NFKC")
+      .replace(/[۰-۹٠-٩]/g, (d) => String(d.charCodeAt(0) % 16))
+      .replace(/[‘’]/g, "'")
+      .replace(/[\u200e\u200f]/g, ""),
+  )
+    .replace(/([a-z0-9آ-ی])[.!?؟]+$/i, "$1")
+    .replace(/\s+([,;:])/g, "$1");
 }

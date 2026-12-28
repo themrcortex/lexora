@@ -1,10 +1,5 @@
 import { useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Play,
-  ArrowUpRight,
-} from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Play, ArrowUpRight } from "../app/icons";
 import type { Props } from ".";
 import { img, routes, groups } from "../app/nav";
 import { today, within } from "../content/library";
@@ -145,7 +140,7 @@ export function Home({
       </div>
       <h2>{t("قدم بعدی", "Up next")}</h2>
       <div className="tiles trio">
-        {["lessons", "exams", weak ? "mistakes" : "games"].map(tile)}
+        {["books", "exams", weak ? "mistakes" : "games"].map(tile)}
       </div>
       {lesson.length > 0 && (
         <p>

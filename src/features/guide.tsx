@@ -58,12 +58,6 @@ export function Guide({
     return (
       <>
         <div className="panel">
-          <img
-            className="art"
-            style={{ float: "inline-end" }}
-            src={img(r)}
-            alt=""
-          />
           <b>
             {t("پیشرفت", "Progress")}　
             <bdi dir="ltr">
@@ -74,11 +68,13 @@ export function Guide({
             max={list.length || 1}
             value={list.filter((q) => done.includes(q.id)).length}
           />
-          {[0, 1, 2, 3].map((n) => (
-            <button key={n} aria-pressed={lesson === n} onClick={() => L(n)}>
-              {n ? t("درس ", "Lesson ") + n : t("همه", "All")}
-            </button>
-          ))}
+          <div className="actions">
+            {[0, 1, 2, 3].map((n) => (
+              <button key={n} aria-pressed={lesson === n} onClick={() => L(n)}>
+                {n ? t("درس ", "Lesson ") + n : t("همه", "All")}
+              </button>
+            ))}
+          </div>
         </div>
         {!list.length && (
           <a className="primary" href="#settings">

@@ -1,3 +1,5 @@
+import { Bookshelf, Grammar } from "./books";
+
 import { Order, Feedback, Celebrate } from "./pieces";
 import { Guide, guided } from "./guide";
 import { useEffect, useState, useRef } from "react";
@@ -162,6 +164,7 @@ export default function Page(p: Props) {
     count = 0,
     practice = false,
     workbook = false,
+    minutes = min,
   ) => {
     if (active) return go("exam/session");
     if (
@@ -191,7 +194,7 @@ export default function Page(p: Props) {
           practice,
           workbook,
           done: 0,
-          end: min ? Date.now() + min * 60000 : 0,
+          end: minutes ? Date.now() + minutes * 60000 : 0,
         });
       })
     )
@@ -209,7 +212,17 @@ export default function Page(p: Props) {
       }}
     >
       <option value="">{t("همه درس‌ها", "All lessons")}</option>
-      {[...new Set(all.map((q) => q.lesson))].map((l) => (
+      {[
+        ...new Set(
+          all
+            .filter(
+              (q) =>
+                q.reviewStatus === "personal" ||
+                inRange.some((a) => a.id === q.topicId),
+            )
+            .map((q) => q.lesson),
+        ),
+      ].map((l) => (
         <option key={l}>{l}</option>
       ))}
     </select>
@@ -384,49 +397,51 @@ export default function Page(p: Props) {
             </article>
             <article>
               <h2>{t("ظاهر و زبان", "Appearance and language")}</h2>
-              <button
-                onClick={() =>
-                  save((d) => {
-                    d.en = !d.en;
-                  })
-                }
-              >
-                {s.en ? "فارسی" : "English"}
-              </button>
-              {(["light", "dark", "system", "focus"] as const).map((k) => (
+              <div className="actions">
                 <button
-                  key={k}
-                  className={s.theme === k ? "selected" : ""}
                   onClick={() =>
                     save((d) => {
-                      d.theme = k;
+                      d.en = !d.en;
                     })
                   }
                 >
-                  {t(
-                    {
-                      light: "روشن",
-                      dark: "تیره",
-                      system: "سیستم",
-                      focus: "تمرکز",
-                    }[k],
-                    k.charAt(0).toUpperCase() + k.slice(1),
-                  )}
+                  {s.en ? "فارسی" : "English"}
                 </button>
-              ))}
-              <label>
-                <input
-                  type="checkbox"
-                  checked={s.motion}
-                  onChange={() =>
-                    save((d) => {
-                      d.motion = !d.motion;
-                    })
-                  }
-                />
-                {t("حرکت", "Motion")}
-              </label>
-              {scope}
+                {(["light", "dark", "system", "focus"] as const).map((k) => (
+                  <button
+                    key={k}
+                    className={s.theme === k ? "selected" : ""}
+                    onClick={() =>
+                      save((d) => {
+                        d.theme = k;
+                      })
+                    }
+                  >
+                    {t(
+                      {
+                        light: "روشن",
+                        dark: "تیره",
+                        system: "سیستم",
+                        focus: "تمرکز",
+                      }[k],
+                      k.charAt(0).toUpperCase() + k.slice(1),
+                    )}
+                  </button>
+                ))}
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={s.motion}
+                    onChange={() =>
+                      save((d) => {
+                        d.motion = !d.motion;
+                      })
+                    }
+                  />
+                  {t("حرکت", "Motion")}
+                </label>
+                {scope}
+              </div>
             </article>
             <article>
               <Offline t={t} />
@@ -712,17 +727,19 @@ export default function Page(p: Props) {
               ))}
           </>
         );
+      case "books":
+        return <Bookshelf {...p} />;
       case "exams":
         return (
           <article>
-            {scope}
-            <img
-              className="art"
-              style={{ float: "inline-end" }}
-              src={img("exams")}
-              alt=""
-            />
-            {duration}
+            <div className="actions">
+              <label>
+                {t("درس", "Lesson")}
+                {scope}
+              </label>
+              {duration}
+            </div>
+            <Grammar t={t} lesson={s.scope} />
             <p>
               {pool.length}{" "}
               {t(
@@ -736,25 +753,52 @@ export default function Page(p: Props) {
               </button>
             ) : (
               <>
-                <button
-                  className="primary"
-                  disabled={pool.length < 50}
-                  onClick={() => begin(current, 50)}
-                >
-                  {t("جامع ۵۰ سؤالی", "Comprehensive · 50")}
-                </button>
-                <button
-                  disabled={!pool.length}
-                  onClick={() => begin(pool, Math.min(pool.length, 20))}
-                >
-                  {t("آزمون کوتاه درس", "Lesson quiz")}
-                </button>
-                <button
-                  disabled={!pool.length}
-                  onClick={() => begin(pool, Math.min(10, pool.length), true)}
-                >
-                  {t("تمرین", "Practice")}
-                </button>
+                <div className="actions">
+                  {(["choice", "blank"] as const).map((type) => {
+                    const list = pool.filter((q) => q.type === type);
+                    return (
+                      <button
+                        key={type}
+                        disabled={!list.length}
+                        onClick={() =>
+                          begin(
+                            list,
+                            Math.min(list.length, 10),
+                            false,
+                            false,
+                            min || 10,
+                          )
+                        }
+                      >
+                        {type === "choice"
+                          ? t("تستی", "Multiple choice")
+                          : t("پاسخ کوتاه", "Short answers")}{" "}
+                        · {min || 10} {t("دقیقه", "min")}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="actions">
+                  <button
+                    className="primary"
+                    disabled={pool.length < 50}
+                    onClick={() => begin(current, 50)}
+                  >
+                    {t("جامع ۵۰ سؤالی", "Comprehensive · 50")}
+                  </button>
+                  <button
+                    disabled={!pool.length}
+                    onClick={() => begin(pool, Math.min(pool.length, 20))}
+                  >
+                    {t("آزمون کوتاه درس", "Lesson quiz")}
+                  </button>
+                  <button
+                    disabled={!pool.length}
+                    onClick={() => begin(pool, Math.min(10, pool.length), true)}
+                  >
+                    {t("تمرین", "Practice")}
+                  </button>
+                </div>
                 {pool.length < 50 && (
                   <p>
                     {t("حداقل ۵۰ سؤال لازم است", "At least 50 items required")}
@@ -945,7 +989,52 @@ export default function Page(p: Props) {
                 <p dir="ltr">
                   {x.answers[q.id] || "—"} → {q.correctAnswer}
                 </p>
-                {q.audioRef} {q.explanationFa}
+                {q.type !== "open" && (
+                  <strong>
+                    {correct(q, x.answers[q.id])
+                      ? t("درست", "Correct")
+                      : !x.answers[q.id]?.trim()
+                        ? t("بدون پاسخ", "Unanswered")
+                        : near(x.answers[q.id], q.correctAnswer)
+                          ? t(
+                              "نزدیک بود، املا و پایان واژه را بررسی کن.",
+                              "Check spelling and endings.",
+                            )
+                          : t("نادرست", "Incorrect")}
+                  </strong>
+                )}
+                <p dir="auto">{q.audioRef}</p>
+                <p>{q.explanationFa}</p>
+                {q.lemma && (
+                  <>
+                    <p dir="ltr">{q.example}</p>
+                    <p>{q.teaching}</p>
+                    <ul>
+                      {q.options
+                        .filter((o) => o !== q.correctAnswer)
+                        .map((o) => {
+                          const alt = library.find(
+                            (a) => a.meaning === o && a.lemma,
+                          );
+                          return alt ? (
+                            <li key={o}>
+                              {o} · <bdi>{alt.lemma}</bdi>
+                            </li>
+                          ) : null;
+                        })}
+                    </ul>
+                  </>
+                )}
+                {q.acceptedVariants.length > 0 && (
+                  <p>
+                    {t("پاسخ‌های دیگر", "Also accepted")} ·{" "}
+                    {q.acceptedVariants.join(" / ")}
+                  </p>
+                )}
+                <Grammar
+                  lesson={q.topicId.endsWith("-7") ? "" : q.lesson}
+                  t={t}
+                />
                 {q.type === "open" && (
                   <label>
                     {q.rubric}
@@ -1091,6 +1180,62 @@ export default function Page(p: Props) {
   return (
     <div ref={panel}>
       <div role="status">{msg}</div>
+      {[
+        "books",
+        "exams",
+        "grammar",
+        "listening",
+        "reading",
+        "vocabulary",
+        "lessons",
+        "workbook",
+        "writing",
+        "conversation",
+        "pronunciation",
+      ].includes(r) && (
+        <div className="poster">
+          <div>
+            <strong>
+              {
+                (
+                  {
+                    books: t("بخوان و گوش کن", "Read and listen"),
+                    exams: t("خودت را بسنج", "Test yourself"),
+                    grammar: t("جمله بساز", "Build a sentence"),
+                    lessons: t("سه درس، ۳۳ مبحث", "Three lessons, 33 topics"),
+                    reading: t("ایدهٔ اصلی را پیدا کن", "Find the main idea"),
+                    listening: t("به جزئیات دقت کن", "Listen for details"),
+                    vocabulary: t("واژه‌ها در جمله", "Words in context"),
+                    workbook: t("نوبت تمرین توست", "Your turn"),
+                    writing: t("از واژه تا جمله", "From words to sentences"),
+                    conversation: t("گفت‌وگو را شروع کن", "Start talking"),
+                    pronunciation: t("گوش کن و تکرار کن", "Listen and repeat"),
+                  } as Record<string, string>
+                )[r]
+              }
+            </strong>
+            {["reading", "listening", "vocabulary", "workbook"].includes(r) && (
+              <a
+                className="lessonlink"
+                href={
+                  "#books:" +
+                  (
+                    {
+                      reading: "read",
+                      listening: "listen",
+                      vocabulary: "words",
+                      workbook: "local",
+                    } as Record<string, string>
+                  )[r]
+                }
+              >
+                {t("رفتن به کتابخانه", "Open library")} ←
+              </a>
+            )}
+          </div>
+          <img src={img(r)} alt="" />
+        </div>
+      )}
       {guided.includes(r) && <Guide {...p} begin={begin} />}
       {body()}
     </div>
