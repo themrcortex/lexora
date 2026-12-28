@@ -11,7 +11,7 @@ export const available = () =>
     ?.getVoices()
     .find((v) => v.localService && v.lang.startsWith("en"));
 export function Sound({ text, t }: { text: string; t: Props["t"] }) {
-  const src = Object.hasOwn(speech, text)
+  const src = Object.prototype.hasOwnProperty.call(speech, text)
     ? speech[text as keyof typeof speech]
     : null;
   const [rate, R] = useState(1),

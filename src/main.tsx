@@ -15,7 +15,7 @@ function App() {
     [small, S] = useState(false),
     [online, O] = useState(navigator.onLine);
   const [path, id] = hash.slice(1).split(":"),
-    r = Object.hasOwn(routes, path) ? path : "dashboard",
+    r = Object.prototype.hasOwnProperty.call(routes, path) ? path : "dashboard",
     en = s.en,
     t = (a: string, b: string) => (en ? b : a);
   const motion =

@@ -168,7 +168,7 @@ export default function Page(p: Props) {
       list.some(
         (q) =>
           q.category === "listening" &&
-          !Object.hasOwn(speech, q.audioRef || "") &&
+          !Object.prototype.hasOwnProperty.call(speech, q.audioRef || "") &&
           !available(),
       )
     )

@@ -138,7 +138,16 @@ export function useStore() {
   };
   return [s, save, err] as const;
 }
-const channel = new BroadcastChannel("lexora");
+const channel = (() => {
+  try {
+    return new BroadcastChannel("lexora");
+  } catch {
+    return {
+      onmessage: null as null | (() => void),
+      postMessage: (_v: boolean) => {},
+    };
+  }
+})();
 const database = openDB("lexora", 2, {
   upgrade(d) {
     if (!d.objectStoreNames.contains("data")) d.createObjectStore("data");
