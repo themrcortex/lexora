@@ -1,0 +1,46 @@
+{
+  "name": "lexora",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run src",
+    "build": "tsc && vite build && node sw.mjs",
+    "typecheck": "tsc",
+    "lint": "prettier --check src",
+    "test:e2e": "playwright test",
+    "validate:content": "node validate.mjs",
+    "start": "node serve.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/inter": "6.0.1",
+    "@fontsource/vazirmatn": "6.0.1",
+    "@playwright/test": "1.66.1",
+    "@radix-ui/react-slot": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "10.7.1",
+    "axe-core": "4.14.1",
+    "clsx": "2.1.1",
+    "fake-indexeddb": "6.2.9",
+    "gsap": "3.15.1",
+    "idb": "8.0.4",
+    "lucide-react": "1.96.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "3.2.7",
+    "zod": "4.6.7"
+  }
+}

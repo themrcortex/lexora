@@ -1,0 +1,1 @@
+export default {testDir:'e2e',workers:1,use:{baseURL:'http://127.0.0.1:4173/lexora/',launchOptions:{executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']}},webServer:{command:'node serve.mjs',port:4173}}
