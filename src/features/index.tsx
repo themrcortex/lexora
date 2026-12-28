@@ -165,6 +165,8 @@ export default function Page(p: Props) {
   );
   const empty = (
     <article>
+      <a href="#settings">{t("ساخت کارت", "Create card")}</a>
+      <p />
       {t(
         "برای تمرین، فایل شخصی خود را در تنظیمات وارد کنید.",
         "Import a personal study file in settings.",
@@ -269,6 +271,86 @@ export default function Page(p: Props) {
         return (
           <>
             <article>
+              <details>
+                <summary>
+                  {t(
+                    "ساخت کارت و سؤال شخصی",
+                    "Create a personal card and question",
+                  )}
+                </summary>
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    const form = e.currentTarget,
+                      fields = new FormData(form),
+                      get = (key: string) =>
+                        String(fields.get(key) || "").trim(),
+                      id = "q" + uid();
+                    const q: Q = {
+                      id,
+                      topicId: get("topic"),
+                      lesson: get("lesson"),
+                      lemma: get("word"),
+                      meaning: get("meaning"),
+                      stem: get("word"),
+                      correctAnswer: get("meaning"),
+                      category: "vocabulary",
+                      difficulty: "basic",
+                      type: "blank",
+                      explanationFa: get("hint"),
+                      options: [],
+                      sourceRefs: [],
+                      acceptedVariants: [],
+                      reviewStatus: "personal",
+                      maxScore: 1,
+                      example: get("sentence") || undefined,
+                    };
+                    if (
+                      await save((d) => {
+                        d.bank.push(q);
+                        d.scope = "";
+                        d.cards[id] = {
+                          star: false,
+                          due: 0,
+                          interval: 0,
+                          lapses: 0,
+                          ease: 2.5,
+                          count: 0,
+                        };
+                      })
+                    ) {
+                      form.reset();
+                      M(t("ذخیره شد", "Saved"));
+                    }
+                  }}
+                >
+                  {[
+                    ["lesson", "درس", "Lesson"],
+                    ["topic", "موضوع", "Topic"],
+                    ["word", "واژه یا پرسش", "Word or question"],
+                    ["meaning", "معنی یا پاسخ", "Meaning or answer"],
+                    ["hint", "توضیح پاسخ", "Explanation"],
+                    [
+                      "sentence",
+                      "جمله نمونه (اختیاری)",
+                      "Example sentence (optional)",
+                    ],
+                  ].map(([key, a, b]) => (
+                    <p key={key}>
+                      <label>
+                        {t(a, b)}{" "}
+                        <input
+                          dir="auto"
+                          name={key}
+                          required={key !== "sentence"}
+                          maxLength={500}
+                        />
+                      </label>
+                    </p>
+                  ))}
+                  <button>{t("افزودن", "Add")}</button>
+                </form>
+              </details>
               {(["light", "dark", "system", "focus"] as const).map((k) => (
                 <button
                   key={k}

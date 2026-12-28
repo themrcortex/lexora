@@ -1,0 +1,8 @@
+grammar 0 / 180
+vocabulary 0 / 150
+reading 0 / 90
+writing 0 / 60
+listening 0 / 60
+mixed 0 / 60
+UNVERIFIED 0
+exit=1
