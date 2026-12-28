@@ -1,4 +1,4 @@
-const key='lexora-1798438226110'
-self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(["./index.html","./manifest.webmanifest","./assets/Flip-KYQxftgY.js","./assets/features-CqIMdASV.js","./assets/gsap-BmURElnN.js","./assets/index-BtgxeKi8.js","./assets/index-DlZaHPsX.css","./assets/inter-latin-400-normal-BUn-TCDi.woff2","./assets/vazirmatn-arabic-400-normal-p0_29uNc.woff2","./icons/192.png","./icons/512.png","./"]))))
+const key='lexora-1798438487295'
+self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(["./index.html","./manifest.webmanifest","./assets/Flip-KYQxftgY.js","./assets/features-DjX9mMic.js","./assets/gsap-BmURElnN.js","./assets/index-C3XnxjTU.js","./assets/index-DlZaHPsX.css","./assets/inter-latin-400-normal-BUn-TCDi.woff2","./assets/vazirmatn-arabic-400-normal-p0_29uNc.woff2","./icons/192.png","./icons/512.png","./"]))))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lexora-')&&k!==key).map(k=>caches.delete(k)))).then(()=>clients.claim())))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.open(key).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))})
