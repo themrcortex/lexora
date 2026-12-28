@@ -1,3 +1,4 @@
+import { Guide, guided } from "./guide";
 import { useEffect, useState, useRef } from "react";
 import { type State, type Save, award, parse } from "../db";
 import { type Q, bank, cats, norm } from "../content";
@@ -791,6 +792,7 @@ export default function Page(p: Props) {
           </>
         );
       default: {
+        if (guided.includes(r) && !pool.length) return null;
         const list = pool
           .filter((q) => (cats.some((c) => c === r) ? q.category === r : true))
           .filter(
@@ -870,7 +872,9 @@ export default function Page(p: Props) {
   return (
     <div ref={panel}>
       <div role="status">{msg}</div>
-      {!pool.length &&
+      {guided.includes(r) && <Guide {...p} />}
+      {!guided.includes(r) &&
+        !pool.length &&
         ![
           "menu",
           "dashboard",

@@ -53,3 +53,17 @@ it("migration and reward", () => {
   expect(d.rewards.length).toBe(1);
   expect(() => parse({})).toThrow();
 });
+import map from "../../curriculum-map.json";
+it("edition map and first term gate", () => {
+  expect(map.topics).toHaveLength(33);
+  expect(new Set(map.topics.map((a) => a.id)).size).toBe(33);
+  for (const a of map.topics) {
+    expect(a.sourceRefs.includes("111231")).toBe(!!a.workbook);
+    expect(a.sourceRefs).toContain("111230");
+    for (const p of a.page.split("–")) {
+      expect(+p).toBeGreaterThanOrEqual([15, 49, 81][a.lesson - 1]);
+      expect(+p).toBeLessThanOrEqual([47, 79, 107][a.lesson - 1]);
+    }
+  }
+  expect(map.termScope).toBe("UNVERIFIED");
+});

@@ -18,7 +18,7 @@ import "./design/style.css";
 import { useStore } from "./db";
 const Page = React.lazy(() => import("./features"));
 export const routes = Object.fromEntries(
-  "dashboard خانه|lessons درس‌ها|flashcards کارت‌ها|focus تمرکز|menu بیشتر|exams آزمون|dictionary فرهنگ|games بازی|notes یادداشت|mistakes اشتباهات|analytics گزارش|settings تنظیمات|vocabulary واژگان|grammar دستور|reading خواندن|listening شنیدن|writing نوشتن|conversation مکالمه|workbook کار|lesson/topic مبحث|exam/session جلسه|results نتیجه"
+  "dashboard خانه|lessons درس‌ها|flashcards کارت‌ها|focus تمرکز|menu بیشتر|exams آزمون|dictionary فرهنگ|games بازی|notes یادداشت|mistakes اشتباهات|analytics گزارش|settings تنظیمات|vocabulary واژگان|grammar دستور|reading خواندن|listening شنیدن|writing نوشتن|conversation مکالمه|workbook کار|pronunciation تلفظ|lesson/topic مبحث|exam/session جلسه|results نتیجه"
     .split("|")
     .map((s) => s.split(" ")),
 );
@@ -84,8 +84,8 @@ function App() {
         <h1>{t(routes[r] || "خانه", r)}</h1>
         <small>
           {t(
-            "چاپ و بارم تأیید نشده‌اند • فضای مطالعهٔ شخصی",
-            "Unverified edition and marks • Personal study",
+            "چاپ دهم ۱۴۰۵ • بارم نوبت اول تأیید نشده است",
+            "1405 edition • First-term marks unverified",
           )}
         </small>
         {error && <p role="alert">{error}</p>}

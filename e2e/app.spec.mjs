@@ -125,3 +125,15 @@ test("personal entry", async ({ page: p }) => {
   await p.getByText("demoword").click();
   await expect(p.getByText("demomeaning")).toBeVisible();
 });
+test("school cutoff and independent progress", async ({ page: p }) => {
+  await p.goto("./#lessons");
+  await p.locator(".hero select").selectOption("47");
+  await expect(p.locator("article[id]")).toHaveCount(11);
+  await p.getByText("مطالعه کردم", { exact: true }).first().click();
+  await expect(p.locator(".hero h2")).toContainText("1 / 11");
+  await p.reload();
+  await expect(p.locator(".hero h2")).toContainText("1 / 11");
+  await p.goto("./#workbook");
+  await expect(p.getByText("Simple sentences", { exact: true })).toBeVisible();
+  await expect(p.getByText("Gerunds", { exact: true })).toHaveCount(0);
+});

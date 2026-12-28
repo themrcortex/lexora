@@ -1,1 +1,491 @@
-{"status":"UNVERIFIED","topics":[]}
+{
+  "status": "UNVERIFIED",
+  "termScope": "UNVERIFIED",
+  "edition": 1405,
+  "topics": [
+    {
+      "id": "v2-1-1",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "intro",
+      "goal": "نام کشور و زبان آن را به هم وصل کن.",
+      "en": "Countries and languages",
+      "page": "17–18",
+      "workbook": "8–9",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-2",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "conversation",
+      "goal": "درباره زبان مادری و توانایی زبانی سؤال بپرس.",
+      "en": "Ask about languages",
+      "page": "19–20",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-3",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "vocabulary",
+      "goal": "معنی واژه‌های مربوط به زبان و جمعیت را در بافت پیدا کن.",
+      "en": "Language and population",
+      "page": "21–23",
+      "workbook": "13–16",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-4",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "reading",
+      "goal": "برای یافتن عدد یا نام، به‌جای ترجمهٔ کامل متن، دنبال همان نشانه بگرد.",
+      "en": "Scan for facts",
+      "page": "24–26",
+      "workbook": "10–12",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-5",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "vocabulary",
+      "goal": "واژه‌های هم‌معنی را با توجه به جمله انتخاب کن.",
+      "en": "Synonyms",
+      "page": "27",
+      "workbook": "13–16",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-6",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "grammar",
+      "goal": "اسم شمارش‌پذیر و غیرشمارش‌پذیر را تشخیص بده و کمیت‌نمای مناسب به کار ببر.",
+      "en": "Countable and uncountable nouns",
+      "page": "28–31",
+      "workbook": "17–18",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-7",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "grammar",
+      "goal": "عددهای بزرگ را بخوان و بنویس.",
+      "en": "Large numbers",
+      "page": "32–33",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-8",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "listening",
+      "goal": "قیمت و تعداد را در گفت‌وگوی خرید تشخیص بده.",
+      "en": "Shopping and prices",
+      "page": "34–35",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-9",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "pronunciation",
+      "goal": "با توجه به تکیه، عددهای منتهی به teen و ty را از هم تشخیص بده.",
+      "en": "Number stress",
+      "page": "36",
+      "workbook": "19",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-10",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "writing",
+      "goal": "در جملهٔ ساده فاعل، فعل و در صورت وجود مفعول را مشخص کن.",
+      "en": "Simple sentences",
+      "page": "37–45",
+      "workbook": "20–23",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-1-11",
+      "lesson": 1,
+      "title": "Understanding People",
+      "skill": "review",
+      "goal": "در داستان خرید اسم‌های غیرشمارش‌پذیر را پیدا کن.",
+      "en": "Review shopping and nouns",
+      "page": "47",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-1",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "intro",
+      "goal": "عادت‌های روزانه را از نظر اثرشان بر سلامت دسته‌بندی کن.",
+      "en": "Daily habits",
+      "page": "51–52",
+      "workbook": "26",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-2",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "conversation",
+      "goal": "دربارهٔ تغییر عادت‌ها گفت‌وگو کن.",
+      "en": "Discuss lifestyle",
+      "page": "53–54",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-3",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "vocabulary",
+      "goal": "واژه‌های مربوط به سلامت جسم و روان را در جمله به کار ببر.",
+      "en": "Health vocabulary",
+      "page": "55–57",
+      "workbook": "30–33",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-4",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "reading",
+      "goal": "با مرور سریع عنوان و جمله‌های اصلی، پیام کلی متن را پیدا کن.",
+      "en": "Skim for the main idea",
+      "page": "58–60",
+      "workbook": "27–29",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-5",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "vocabulary",
+      "goal": "اثر پیشوند و پسوند را بر معنی و نقش واژه بررسی کن.",
+      "en": "Prefixes and suffixes",
+      "page": "61–63",
+      "workbook": "30–33",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-6",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "grammar",
+      "goal": "برای تجربه‌ای که زمان دقیق گذشته‌اش را نمی‌گویی از حال کامل استفاده کن.",
+      "en": "Present perfect",
+      "page": "64–67",
+      "workbook": "34–36",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-7",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "grammar",
+      "goal": "معنی فعل چندبخشی را از کل عبارت پیدا کن.",
+      "en": "Phrasal verbs",
+      "page": "68",
+      "workbook": "36",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-8",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "listening",
+      "goal": "دربارهٔ تجربه‌های گذشته سؤال بپرس و پاسخ بده.",
+      "en": "Past experiences",
+      "page": "69–70",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-9",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "pronunciation",
+      "goal": "تکیهٔ فعل‌های چندبخشی را در جمله تمرین کن.",
+      "en": "Phrasal verb stress",
+      "page": "71",
+      "workbook": "37",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-10",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "writing",
+      "goal": "کاربرد صورت ing به‌عنوان اسم را از فعل استمراری تشخیص بده.",
+      "en": "Gerunds",
+      "page": "72–77",
+      "workbook": "38–41",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-2-11",
+      "lesson": 2,
+      "title": "A Healthy Lifestyle",
+      "skill": "review",
+      "goal": "دربارهٔ عادت‌های سالم و تغییرات گذشته گزارش بده.",
+      "en": "Review lifestyle",
+      "page": "79",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-1",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "intro",
+      "goal": "نمونه‌های صنایع دستی را نام ببر.",
+      "en": "Handicrafts",
+      "page": "83–84",
+      "workbook": "44–45",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-2",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "conversation",
+      "goal": "دربارهٔ قیمت و ویژگی‌های یک اثر دست‌ساز گفت‌وگو کن.",
+      "en": "Buy handicrafts",
+      "page": "85–86",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-3",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "vocabulary",
+      "goal": "مواد و فرایند ساخت یک اثر هنری را توصیف کن.",
+      "en": "Art vocabulary",
+      "page": "87–89",
+      "workbook": "49–51",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-4",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "reading",
+      "goal": "مشخص کن هر ضمیر یا عبارت ارجاعی به چه کسی یا چه چیزی برمی‌گردد.",
+      "en": "Reference words",
+      "page": "90–92",
+      "workbook": "46–48",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-5",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "vocabulary",
+      "goal": "واژه‌های متضاد را در بافت متن پیدا کن.",
+      "en": "Antonyms",
+      "page": "93–94",
+      "workbook": "49–51",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-6",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "grammar",
+      "goal": "رابطهٔ شرط ممکن و پیامد آینده را با شرطی نوع اول بیان کن.",
+      "en": "First conditional",
+      "page": "95–97",
+      "workbook": "52–53",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-7",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "grammar",
+      "goal": "شکل سوم فعل‌های باقاعده و بی‌قاعده را تشخیص بده.",
+      "en": "Past participles",
+      "page": "98",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-8",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "listening",
+      "goal": "شرط و نتیجهٔ آینده را در یک مکالمه تشخیص بده.",
+      "en": "Conditions and results",
+      "page": "99–100",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-9",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "pronunciation",
+      "goal": "آهنگ دو بخش جملهٔ شرطی را تمرین کن.",
+      "en": "Conditional intonation",
+      "page": "101",
+      "workbook": "54",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-10",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "writing",
+      "goal": "مصدر با to را در جای درست جمله به کار ببر.",
+      "en": "Infinitives",
+      "page": "102–105",
+      "workbook": "55–59",
+      "sourceRefs": [
+        "111230",
+        "111231"
+      ],
+      "status": "EDITION_CHECKED"
+    },
+    {
+      "id": "v2-3-11",
+      "lesson": 3,
+      "title": "Art and Culture",
+      "skill": "review",
+      "goal": "جمله‌های شرطی را در گزارشی دربارهٔ هنر تشخیص بده.",
+      "en": "Review culture",
+      "page": "107",
+      "workbook": "",
+      "sourceRefs": [
+        "111230"
+      ],
+      "status": "EDITION_CHECKED"
+    }
+  ]
+}

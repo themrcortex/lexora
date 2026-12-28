@@ -49,6 +49,7 @@ const schema = z
     }),
     logs: z.array(z.object({ time: n, ms: n })),
     scope: str,
+    lastPage: z.number().int().min(15).max(107).default(107),
   })
   .strict()
   .refine((s) => {
@@ -81,6 +82,7 @@ export const initial: State = {
   focus: { minutes: 25, left: 1500000, end: 0, start: 0, eyes: 20 },
   logs: [],
   scope: "",
+  lastPage: 107,
 };
 export const parse = (v: unknown) =>
   schema.parse(
