@@ -43,7 +43,6 @@ const data: [string, string, string, Icon, string?][] = [
   ["vocabulary", "واژگان", "Vocabulary", TextAa],
   ["grammar", "گرامر", "Grammar", PuzzlePiece],
   ["reading", "خواندن", "Reading", Article],
-  ["listening", "شنیدن", "Listening", Headphones],
   ["writing", "نوشتن", "Writing", PencilLine],
   ["conversation", "مکالمه", "Conversation", Chats],
   ["workbook", "کتاب کار", "Workbook", ClipboardText, "notes"],
@@ -56,7 +55,7 @@ export const routes = Object.fromEntries(data.map((row) => [row[0], row]));
 export const go = (r: string) => (location.hash = r);
 export const img = (k: string) => "./clay/" + (routes[k]?.[4] || k) + ".webp";
 export const groups = [
-  "books lessons grammar vocabulary reading listening writing conversation pronunciation workbook",
+  "books lessons grammar vocabulary reading writing conversation pronunciation workbook",
   "flashcards exams games mistakes results",
   "dictionary notes focus analytics settings",
 ];

@@ -2,33 +2,9 @@ import { useEffect, useState } from "react";
 import { openDB } from "idb";
 import type { Props } from ".";
 import readers from "../content/readers.json";
-import dialogs from "../content/dialogs.json";
-import media from "../content/media.json";
 import words from "../content/words.json";
-import { Sound } from "./tools";
 import { answerKey } from "../engines";
-const questions = [
-  "Which language does the speaker use with grandparents?",
-  "How much is the small dictionary?",
-  "How much bread should they buy?",
-  "When will they ride together?",
-  "When did the speaker climb the first mountain?",
-  "When did the walks begin?",
-  "When will the tiles be ready?",
-  "Where will they go first if the gallery opens late?",
-  "How many students are needed in all?",
-];
-const variants = [
-  "",
-  "13 dollars|$13",
-  "2 loaves|two loaves of bread|2 loaves of bread",
-  "on Monday",
-  "",
-  "in September",
-  "on Friday",
-  "carpet market",
-  "12 students|12|twelve",
-];
+import { Celebrate } from "./pieces";
 const db = () =>
   openDB("lexora-books", 1, {
     upgrade(d) {
@@ -55,7 +31,7 @@ export function Grammar({
     </a>
   );
 }
-export function Bookshelf({ t, id }: Props) {
+export function Bookshelf({ t, id, motion }: Props) {
   const [books, set] = useState<string[][]>(),
     [error, E] = useState(""),
     [page, P] = useState(24),
@@ -69,11 +45,10 @@ export function Bookshelf({ t, id }: Props) {
   }, []);
   const tabs = [
     t("خواندن", "Reading"),
-    t("شنیدن", "Listening"),
     t("نمایهٔ واژگان", "Word index"),
     t("کتاب‌های من", "My books"),
   ];
-  const tab = ["read", "listen", "words", "local"].indexOf(id || "read");
+  const tab = ["read", "words", "local"].indexOf(id || "read");
   const label = (n: number) =>
     (n > 200 ? t("کار", "Workbook") : t("درسی", "Student")) + " · " + (n % 200);
   const matches = Object.entries(words).filter(([k]) =>
@@ -99,18 +74,18 @@ export function Bookshelf({ t, id }: Props) {
           <a
             key={name}
             className={tab === i ? "primary" : "pill"}
-            href={"#books:" + ["read", "listen", "words", "local"][i]}
+            href={"#books:" + ["read", "words", "local"][i]}
           >
             {name}
           </a>
         ))}
       </div>
-      {tab < 2 ? (
+      {tab < 1 ? (
         <>
           <p>
             {t(
-              "تمرین تألیفی با صدای مصنوعی • شماره‌ها بر اساس صفحهٔ PDF هستند.",
-              "Original exercises with synthetic speech • PDF page numbers",
+              "تمرین تألیفی • شماره‌ها بر اساس صفحهٔ PDF هستند.",
+              "Original exercises • PDF page numbers",
             )}
           </p>
           <div className="actions levels">
@@ -121,23 +96,20 @@ export function Bookshelf({ t, id }: Props) {
               </button>
             ))}
           </div>
-          {(tab === 1 ? dialogs : readers).map((row, i) => {
+          {readers.map((row, i) => {
             if (String(row[0]) !== lesson) return null;
-            const listening = tab === 1,
-              bookIndex = !listening && i % 2 ? 1 : 0,
-              text = String(row[listening ? 3 : 5]),
-              answers = listening ? row[4] + "|" + variants[i] : String(row[7]);
+            const bookIndex = i % 2 ? 1 : 0,
+              text = String(row[5]),
+              answers = String(row[7]);
             return (
               <article key={i}>
-                <small>
-                  {label(+row[1] + (!listening && i % 2 ? 200 : 0))}
-                </small>
+                <small>{label(+row[1] + (i % 2 ? 200 : 0))}</small>
                 <h2 dir="ltr">{row[2]}</h2>
                 {books ? (
                   <details>
                     <summary>{t("متن صفحهٔ کتاب من", "My book page")}</summary>
                     {books[bookIndex]
-                      .slice(+row[1] - 1, +row[1] + (listening ? 0 : 1))
+                      .slice(+row[1] - 1, +row[1] + 1)
                       .map((txt, k) => (
                         <pre key={k} dir="auto">
                           {txt}
@@ -152,69 +124,24 @@ export function Bookshelf({ t, id }: Props) {
                     )}
                   </a>
                 )}
-                {!listening && (
-                  <>
-                    <h3>{row[3]}</h3>
-                    <p>{row[4]}</p>
-                    <p dir="ltr">{text}</p>
-                  </>
-                )}
-                <Sound t={t} text={text} />
-                <a
-                  className="lessonlink"
-                  download
-                  href={
-                    "./speech/" +
-                    (listening ? "dialogs" : "readers") +
-                    i +
-                    ".wav"
-                  }
-                >
-                  {t("دریافت صوت", "Download")} WAV
-                </a>
+                <h3>{row[3]}</h3>
+                <p>{row[4]}</p>
+                <p dir="ltr">{text}</p>
                 <Check
+                  motion={motion}
                   t={t}
                   answers={answers}
-                  question={listening ? questions[i] : String(row[6])}
+                  question={String(row[6])}
                   hint={String(row.at(-1))}
                 />
-                {listening && (
-                  <details>
-                    <summary>{t("متن تمرین", "Transcript")}</summary>
-                    <p dir="ltr">{text}</p>
-                  </details>
-                )}
                 <Grammar lesson={lesson} t={t} />
               </article>
             );
           })}
-          {tab === 1 && (
-            <details>
-              <summary>
-                {t(
-                  "۲۲ پیوند رشد از کتاب • دسترسی تأیید نشده",
-                  "22 textbook links • availability unverified",
-                )}
-              </summary>
-              <div className="actions">
-                {media.map(([n, url]) => (
-                  <a
-                    key={String(url)}
-                    className="pill"
-                    target="_blank"
-                    rel="noreferrer"
-                    href={String(url)}
-                  >
-                    {label(+n)} · {String(url).split("/").pop()}
-                  </a>
-                ))}
-              </div>
-            </details>
-          )}
         </>
       ) : (
         <>
-          {tab === 3 && (
+          {tab === 2 && (
             <article>
               <label>
                 {t(
@@ -288,7 +215,7 @@ export function Bookshelf({ t, id }: Props) {
                   )}
                 </select>
               </label>
-              {tab === 3 && query && (
+              {tab === 2 && query && (
                 <div className="pages">
                   {find?.length} {pages(find || [])}
                 </div>
@@ -303,7 +230,7 @@ export function Bookshelf({ t, id }: Props) {
               {t("ورود کتاب برای مشاهدهٔ متن صفحه", "Import to view page text")}
             </a>
           )}
-          {tab === 2 && (
+          {tab === 1 && (
             <>
               <p>
                 {matches.length}{" "}
@@ -330,11 +257,13 @@ export function Bookshelf({ t, id }: Props) {
   );
 }
 function Check({
+  motion,
   question,
   answers,
   hint,
   t,
 }: {
+  motion: boolean;
   question: string;
   answers: string;
   hint: string;
@@ -367,6 +296,9 @@ function Check({
       <div role="status">
         {show && (
           <>
+            {keys.some((a) => answerKey(a) === answerKey(v)) && (
+              <Celebrate motion={motion} />
+            )}
             <strong>
               {keys.some((a) => answerKey(a) === answerKey(v))
                 ? t("درست", "Correct")

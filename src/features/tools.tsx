@@ -4,95 +4,8 @@ import { type Q, norm } from "../content";
 import { shuffle, schedule, remaining } from "../engines";
 import { award } from "../db";
 import { img } from "../app/nav";
-import speech from "../content/speech.json";
-import { SpeakerHigh, Star, ArrowsLeftRight } from "../app/icons";
-export const available = () =>
-  window.speechSynthesis
-    ?.getVoices()
-    .find((v) => v.localService && v.lang.startsWith("en"));
-export function Sound({ text, t }: { text: string; t: Props["t"] }) {
-  const src = Object.prototype.hasOwnProperty.call(speech, text)
-    ? speech[text as keyof typeof speech]
-    : null;
-  const [rate, R] = useState(1),
-    [msg, M] = useState(""),
-    [accent, A] = useState("en-US");
-  const player = useRef<HTMLAudioElement>(null);
-  useEffect(() => {
-    const a = player.current;
-    return () => {
-      a?.pause();
-      window.speechSynthesis?.cancel();
-    };
-  }, [text]);
-  return (
-    <div className="sound">
-      {src && (
-        <audio ref={player} preload="none" src={"./speech/" + src + ".wav"} />
-      )}
-      <button
-        aria-label={t("پخش دوباره", "Play again")}
-        onClick={() => {
-          const a = player.current;
-          if (a) {
-            document.querySelectorAll("audio").forEach((el) => el.pause());
-            a.currentTime = 0;
-            a.playbackRate = rate;
-            a.play().catch(() => M(t("پخش نشد", "Playback error")));
-            return;
-          }
-          const v = available();
-          if (!v)
-            return M(t("صدای محلی در دسترس نیست", "Local voice unavailable"));
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.voice =
-            speechSynthesis
-              .getVoices()
-              .find((v) => v.localService && v.lang === accent) || v;
-          u.rate = rate;
-          speechSynthesis.speak(u);
-        }}
-      >
-        <SpeakerHigh weight="duotone" size={23} />
-      </button>
-      <button
-        onClick={() => {
-          const a = player.current;
-          if (a) {
-            a.playbackRate = rate;
-            if (a.paused) a.play().catch(() => M("Audio error"));
-            else a.pause();
-          } else if (window.speechSynthesis?.paused) speechSynthesis.resume();
-          else window.speechSynthesis?.pause();
-        }}
-      >
-        {t("مکث / ادامه", "Pause / Resume")}
-      </button>
-      <select
-        aria-label="Speed"
-        value={rate}
-        onChange={(e) => {
-          R(+e.target.value);
-          if (player.current) player.current.playbackRate = +e.target.value;
-        }}
-      >
-        {[0.65, 0.85, 1, 1.25].map((n) => (
-          <option key={n} value={n}>
-            {n}×
-          </option>
-        ))}
-      </select>
-      {!src && (
-        <select aria-label="Accent" onChange={(e) => A(e.target.value)}>
-          <option>en-US</option>
-          <option>en-GB</option>
-        </select>
-      )}
-      <span role="status">{msg}</span>
-    </div>
-  );
-}
+import { Star, ArrowsLeftRight } from "../app/icons";
+import { Celebrate } from "./pieces";
 type Pack = Props & { pool: Q[] };
 export function Cards({ pool, s, save, t, motion }: Pack) {
   const [flip, F] = useState(false),
@@ -195,16 +108,22 @@ export function Cards({ pool, s, save, t, motion }: Pack) {
           >
             <Star weight={s.cards[q.id].star ? "fill" : "regular"} />
           </button>
-          {flip &&
-            [0, 3, 4, 5].map((g, i) => (
-              <button key={g} onClick={() => grade(g)}>
-                {t(
-                  ["دوباره", "سخت", "خوب", "آسان"][i],
-                  ["Again", "Hard", "Good", "Easy"][i],
-                )}
-              </button>
-            ))}
-          <Sound text={q.lemma || q.stem} t={t} />
+          {flip && (
+            <div className="actions grades">
+              {[0, 3, 4, 5].map((g, i) => (
+                <button
+                  key={g}
+                  className={["danger", "hard", "good", "quiz"][i]}
+                  onClick={() => grade(g)}
+                >
+                  {t(
+                    ["دوباره", "سخت", "خوب", "آسان"][i],
+                    ["Again", "Hard", "Good", "Easy"][i],
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
         </>
       ) : (
         <>
@@ -219,7 +138,7 @@ export function Cards({ pool, s, save, t, motion }: Pack) {
     </article>
   );
 }
-export function Game({ pool, save, t }: Pack) {
+export function Game({ pool, save, t, motion }: Pack) {
   const [mode, D] = useState(0),
     [i, I] = useState(0),
     [used, U] = useState<number[]>([]),
@@ -258,26 +177,28 @@ export function Game({ pool, save, t }: Pack) {
   }
   return (
     <article>
-      {["Word Builder", "Word Match", "Sentence Builder", "Grammar Rush"].map(
-        (m, j) => (
-          <button
-            className={j === mode ? "selected" : ""}
-            key={m}
-            onClick={() => {
-              D(j);
-              reset();
-              I(0);
-            }}
-          >
-            <img
-              width="40"
-              alt=""
-              src={img(["vocabulary", "flashcards", "writing", "grammar"][j])}
-            />{" "}
-            {m}
-          </button>
-        ),
-      )}
+      <div className="actions gamechoices">
+        {["Word Builder", "Word Match", "Sentence Builder", "Grammar Rush"].map(
+          (m, j) => (
+            <button
+              className={j === mode ? "selected" : ""}
+              key={m}
+              onClick={() => {
+                D(j);
+                reset();
+                I(0);
+              }}
+            >
+              <img
+                width="40"
+                alt=""
+                src={img(["vocabulary", "flashcards", "writing", "grammar"][j])}
+              />{" "}
+              {m}
+            </button>
+          ),
+        )}
+      </div>
       {q && tokens.length > 1 ? (
         <>
           <h2>{[q.meaning, q.lemma, q.meaning || q.topicId, q.stem][mode]}</h2>
@@ -309,6 +230,7 @@ export function Game({ pool, save, t }: Pack) {
               </button>
             ))}
           </div>
+          {result.startsWith("✓") && <Celebrate motion={motion} />}
           <p role="status">{result}</p>
           <button
             onClick={() => {

@@ -6,8 +6,6 @@ import { topics } from "../../curriculum-map.json";
 import type { Props } from ".";
 import { img, go } from "../app/nav";
 import type { Q } from "../content";
-import { Sound } from "./tools";
-import speech from "../content/speech.json";
 export const guided = [
   "lessons",
   "lesson/topic",
@@ -18,7 +16,6 @@ export const guided = [
   "conversation",
   "writing",
   "reading",
-  "listening",
 ];
 export function Guide({
   r,
@@ -65,6 +62,7 @@ export function Guide({
             </bdi>
           </b>
           <progress
+            aria-label={t("پیشرفت", "Progress")}
             max={list.length || 1}
             value={list.filter((q) => done.includes(q.id)).length}
           />
@@ -136,11 +134,6 @@ export function Guide({
   const qs = library.filter((q) => q.topicId === a.id),
     q = qs[step % qs.length],
     next = scope[scope.indexOf(a) + 1];
-  const voice =
-    q.audioRef ||
-    Object.keys(speech).find(
-      (k) => speech[k as keyof typeof speech] === "stress" + (a.lesson - 1),
-    )!;
   const selected = library.find((z) => z.lemma === word.toLowerCase());
   return (
     <div className="study">
@@ -180,7 +173,6 @@ export function Guide({
               {word} ·{" "}
               {selected?.meaning ||
                 t("در فرهنگ کوچک نیست", "Not in short dictionary")}{" "}
-              <Sound text={word} t={t} />
             </div>
           )}
           <button
@@ -193,21 +185,6 @@ export function Guide({
           >
             {t("متن بعدی", "Next text")}
           </button>
-        </article>
-      )}
-      {["pronunciation", "listening"].includes(a.skill) && (
-        <article>
-          <Sound text={voice} t={t} />
-          <details>
-            <summary>{t("متن تمرین", "Transcript")}</summary>
-            <p dir="ltr">{voice}</p>
-          </details>
-          <small>
-            {t(
-              "صدای مصنوعی تمرینی، بدون ارزیابی لهجه",
-              "Synthetic voice • no accent grading",
-            )}
-          </small>
         </article>
       )}
       {a.skill === "writing" && (
@@ -232,13 +209,15 @@ export function Guide({
           ))}
         </article>
       )}
-      <article>
+      <article className="drill">
+        <progress
+          aria-label={t("تمرین", "Practice")}
+          value={(step % qs.length) + 1}
+          max={qs.length}
+        />
         <h3>{t("حالا تو امتحان کن", "Your turn")}</h3>
         {a.skill === "conversation" && (
           <img className="art" src={img("conversation")} alt="" />
-        )}
-        {a.skill === "conversation" && (
-          <Sound text={q.stem.split(": ").at(-1)!} t={t} />
         )}
         <p className="example" dir="auto">
           {q.stem}
@@ -278,39 +257,52 @@ export function Guide({
           />
         )}
         <p />
-        <button onClick={() => R(true)}>{t("بررسی پاسخ", "Check")}</button>
+        {(!q.options.length || q.type === "order") && !reveal && (
+          <button
+            className="primary"
+            disabled={!reply.trim() && q.type !== "open"}
+            onClick={() => R(true)}
+          >
+            {t("بررسی پاسخ", "Check")}
+          </button>
+        )}
         {reveal && <Feedback {...{ q, t, motion, reply }} />}
-        <button
-          onClick={() => {
-            R(false);
-            F("");
-            I(step + 1);
-          }}
-        >
-          {t("تمرین بعدی", "Next exercise")}
-        </button>
+        {reveal && (
+          <button
+            className="primary"
+            onClick={() => {
+              R(false);
+              F("");
+              I(step + 1);
+            }}
+          >
+            {t("تمرین بعدی", "Next exercise")}
+          </button>
+        )}
       </article>
-      <button className="primary" onClick={() => begin(qs, 5, false)}>
-        {t("آزمون ۵ سؤالی", "5-question quiz")}
-      </button>
-      <button
-        aria-pressed={s.studied.includes(a.id)}
-        onClick={() =>
-          save((d) => {
-            d.studied = d.studied.includes(a.id)
-              ? d.studied.filter((k) => k !== a.id)
-              : [...d.studied, a.id];
-          })
-        }
-      >
-        {s.studied.includes(a.id) ? "✓ " : ""}
-        {t("مطالعه کردم", "Studied")}
-      </button>
-      {next && (
-        <button onClick={() => go("lesson/topic:" + next.id)}>
-          {t("مبحث بعدی", "Next topic")}
+      <div className="actions">
+        <button className="quiz" onClick={() => begin(qs, 5, false)}>
+          {t("آزمون ۵ سؤالی", "5-question quiz")}
         </button>
-      )}
+        <button
+          aria-pressed={s.studied.includes(a.id)}
+          onClick={() =>
+            save((d) => {
+              d.studied = d.studied.includes(a.id)
+                ? d.studied.filter((k) => k !== a.id)
+                : [...d.studied, a.id];
+            })
+          }
+        >
+          {s.studied.includes(a.id) ? "✓ " : ""}
+          {t("مطالعه کردم", "Studied")}
+        </button>
+        {next && (
+          <button onClick={() => go("lesson/topic:" + next.id)}>
+            {t("مبحث بعدی", "Next topic")}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

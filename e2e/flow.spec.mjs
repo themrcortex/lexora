@@ -1,3 +1,6 @@
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("lexora.name", "آوا"));
+});
 import { offline } from "./persistent.mjs";
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
@@ -28,7 +31,7 @@ test("actual topic to 5 answers, reload, mistakes and review", async ({
     if (i !== 4) await exact(article, "بعدی").click();
   }
   await exact(article, "پایان").click();
-  await expect(p.locator("h2")).toHaveText("4 / 5");
+  await expect(p.locator("main h2")).toHaveText("4 / 5");
   await p.locator('main a[href="#mistakes"]').click();
   await expect(p.locator("main article")).toHaveCount(1);
   await p.getByText(/مرور 1/).click();
@@ -52,7 +55,7 @@ test("bundled 50 timed answers and resume", async ({ page: p }) => {
   await exact(p, "پایان").click();
   await expect(p.locator("main article")).toHaveCount(50);
 });
-test("dictionary no-match, local audio, keyboard flip, persisted due", async ({
+test("dictionary no-match, no audio, keyboard flip, persisted due", async ({
   page: p,
 }) => {
   await p.goto("./#dictionary");
@@ -62,10 +65,7 @@ test("dictionary no-match, local audio, keyboard flip, persisted due", async ({
   await input.fill("book");
   const first = p.locator(".words article").first();
   await expect(first).toContainText("کتاب");
-  await first.getByLabel("پخش دوباره").click();
-  await expect
-    .poll(() => first.locator("audio").evaluate((a) => a.currentTime))
-    .toBeGreaterThan(0);
+  await expect(first.locator("audio")).toHaveCount(0);
   await first.getByText("+ کارت").click();
   await first.getByText("✓ کارت").waitFor();
   await p.goto("./#flashcards");
@@ -160,10 +160,10 @@ test("rapid deep links, focus restoration, blocked simulation", async ({
   expect(errors).toEqual([]);
 });
 offline(
-  "installed cache includes speech and manifest, offline topic survives cold reload",
+  "installed cache has manifest without speech, offline topic survives cold reload",
   async ({ page: p, context: c }) => {
     await p.goto("./#lesson/topic:v2-1-8");
-    await p.locator("audio").waitFor({ state: "attached" });
+    await p.locator(".study").waitFor();
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     const data = await p.evaluate(async () => {
       const manifest = await (await fetch("./manifest.webmanifest")).json();
@@ -182,13 +182,11 @@ offline(
     });
     expect(data.display).toBe("standalone");
     expect(data.icons).toBeGreaterThanOrEqual(2);
-    expect(data.audio).toBe(195);
+    expect(data.audio).toBe(0);
     await c.setOffline(true);
     await p.reload();
-    await p.getByLabel("پخش دوباره").click();
-    await expect
-      .poll(() => p.locator("audio").evaluate((a) => a.currentTime))
-      .toBeGreaterThan(0);
+    await expect(p.locator(".study")).toBeVisible();
+    await expect(p.locator("audio")).toHaveCount(0);
   },
 );
 test("keyboard, formula and deep link fallback", async ({ page: p }) => {

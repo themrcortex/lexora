@@ -5,7 +5,7 @@ const assets = fs
   .filter((x) => fs.statSync("dist/" + x).isFile())
   .map((x) => "./" + x);
 const core = assets.filter(
-  (x) => !x.includes("/speech/") && !x.includes("/clay/"),
+  (x) => !x.includes("/clay/"),
 );
 const extra = assets.filter((x) => !core.includes(x));
 fs.writeFileSync(

@@ -117,10 +117,10 @@ export function Home({
         <svg className="blob" viewBox="0 0 100 100" aria-hidden="true">
           <path d="M5 45 C2 10 70 -10 92 42 C120 99 0 120 5 45Z" />
         </svg>
-        <img className="mascot" alt="Lexi" src={img("welcome")} />
+        <img className="mascot" alt="Lex" src={img("welcome")} />
       </div>
       <div className="quick">
-        {["grammar", "vocabulary", "listening", "reading"].map(tile)}
+        {["grammar", "vocabulary", "writing", "reading"].map(tile)}
       </div>
       <div className="split">
         <a href="#analytics" className="daily">
@@ -130,12 +130,21 @@ export function Home({
             <bdi dir="ltr">{goal} / 3</bdi>　
             {t("فعالیت امتیازدار", "XP activities")}
           </span>
-          <progress max="3" value={goal} />
+          <progress
+            aria-label={t("هدف امروز", "Daily goal")}
+            max="3"
+            value={goal}
+          />
         </a>
         <a className="daily mint" href="#flashcards">
           <img alt="" src={img("flashcards")} />
           <h3>{t("مرور امروز", "Today’s review")}</h3>
-          {due} {t("کارت آماده", "cards ready")} <Arrow />
+          <span>
+            {due
+              ? due + " " + t("کارت آماده", "cards ready")
+              : t("فعلاً کارتی برای مرور نداری", "All caught up")}
+          </span>{" "}
+          <Arrow />
         </a>
       </div>
       <h2>{t("قدم بعدی", "Up next")}</h2>

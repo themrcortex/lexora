@@ -10,8 +10,7 @@ import { go, img } from "../app/nav";
 import { Home } from "./home";
 import { library, within, chapter } from "../content/library";
 import { Offline } from "./offline";
-import speech from "../content/speech.json";
-import { Cards, Game, Sound, available } from "./tools";
+import { Cards, Game } from "./tools";
 export type Props = {
   s: State;
   save: Save;
@@ -32,6 +31,7 @@ function download(data: unknown) {
 }
 export default function Page(p: Props) {
   const { r, t, s, save, motion } = p;
+  const [card, Card] = useState(true);
   const [v, set] = useState(""),
     [topic, T] = useState(""),
     [edit, E] = useState(""),
@@ -167,15 +167,6 @@ export default function Page(p: Props) {
     minutes = min,
   ) => {
     if (active) return go("exam/session");
-    if (
-      list.some(
-        (q) =>
-          q.category === "listening" &&
-          !Object.prototype.hasOwnProperty.call(speech, q.audioRef || "") &&
-          !available(),
-      )
-    )
-      return M(t("صدای محلی در دسترس نیست", "Local voice unavailable"));
     if (!list.length || list.length < count)
       return M(t("تعداد سؤال کافی نیست", "Insufficient items"));
     const seed = Date.now() >>> 0;
@@ -317,11 +308,21 @@ export default function Page(p: Props) {
               <details>
                 <summary>
                   {t(
-                    "ساخت کارت و سؤال شخصی",
+                    "ساخت فلش‌کارت یا پرسش",
                     "Create a personal card and question",
                   )}
                 </summary>
+                <div className="actions">
+                  <button aria-pressed={card} onClick={() => Card(true)}>
+                    {t("فلش‌کارت", "Flashcard")}
+                  </button>
+                  <button aria-pressed={!card} onClick={() => Card(false)}>
+                    {t("پرسش کوتاه", "Question")}
+                  </button>
+                </div>
                 <form
+                  key={String(card)}
+                  className="creator"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     const form = e.currentTarget,
@@ -331,16 +332,17 @@ export default function Page(p: Props) {
                       id = "q" + uid();
                     const q: Q = {
                       id,
-                      topicId: get("topic"),
+                      topicId: get("topic") || t("شخصی", "Personal"),
                       lesson: get("lesson"),
-                      lemma: get("word"),
-                      meaning: get("meaning"),
+                      lemma: card ? get("word") : undefined,
+                      meaning: card ? get("meaning") : undefined,
                       stem: get("word"),
                       correctAnswer: get("meaning"),
                       category: "vocabulary",
                       difficulty: "basic",
                       type: "blank",
-                      explanationFa: get("hint"),
+                      explanationFa:
+                        get("hint") || get("sentence") || get("meaning"),
                       options: [],
                       sourceRefs: [],
                       acceptedVariants: [],
@@ -352,14 +354,15 @@ export default function Page(p: Props) {
                       await save((d) => {
                         d.bank.push(q);
                         d.scope = "";
-                        d.cards[id] = {
-                          star: false,
-                          due: 0,
-                          interval: 0,
-                          lapses: 0,
-                          ease: 2.5,
-                          count: 0,
-                        };
+                        if (card)
+                          d.cards[id] = {
+                            star: false,
+                            due: 0,
+                            interval: 0,
+                            lapses: 0,
+                            ease: 2.5,
+                            count: 0,
+                          };
                       })
                     ) {
                       form.reset();
@@ -367,31 +370,61 @@ export default function Page(p: Props) {
                     }
                   }}
                 >
-                  {[
-                    ["lesson", "درس", "Lesson"],
-                    ["topic", "موضوع", "Topic"],
-                    ["word", "واژه یا پرسش", "Word or question"],
-                    ["meaning", "معنی یا پاسخ", "Meaning or answer"],
-                    ["hint", "توضیح پاسخ", "Explanation"],
-                    [
-                      "sentence",
-                      "جمله نمونه (اختیاری)",
-                      "Example sentence (optional)",
-                    ],
-                  ].map(([key, a, b]) => (
-                    <p key={key}>
-                      <label>
-                        {t(a, b)}{" "}
-                        <input
-                          dir="auto"
-                          name={key}
-                          required={key !== "sentence"}
-                          maxLength={500}
-                        />
-                      </label>
-                    </p>
-                  ))}
-                  <button>{t("افزودن", "Add")}</button>
+                  <label>
+                    {t("درس", "Lesson")}
+                    <select name="lesson">
+                      {[1, 2, 3].map((l) => (
+                        <option key={l}>{l}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    {t("موضوع اختیاری", "Optional topic")}
+                    <input name="topic" maxLength={70} />
+                  </label>
+                  <label>
+                    {card ? t("روی کارت", "Front") : t("پرسش", "Question")}
+                    <input
+                      name="word"
+                      required
+                      dir="auto"
+                      pattern=".*\S.*"
+                      maxLength={500}
+                      placeholder={card ? "book" : "Which word means کتاب؟"}
+                    />
+                  </label>
+                  <label>
+                    {card ? t("پشت کارت", "Back") : t("پاسخ", "Answer")}
+                    <input
+                      name="meaning"
+                      required
+                      dir="auto"
+                      pattern=".*\S.*"
+                      maxLength={500}
+                    />
+                  </label>
+                  {card ? (
+                    <label>
+                      {t("مثال اختیاری", "Optional example")}
+                      <input name="sentence" dir="auto" maxLength={500} />
+                    </label>
+                  ) : (
+                    <label>
+                      {t("دلیل پاسخ", "Explanation")}
+                      <input
+                        name="hint"
+                        required
+                        dir="auto"
+                        pattern=".*\S.*"
+                        maxLength={500}
+                      />
+                    </label>
+                  )}
+                  <button className="good">
+                    {card
+                      ? t("ذخیره کارت", "Save card")
+                      : t("ذخیره پرسش", "Save question")}
+                  </button>
                 </form>
               </details>
             </article>
@@ -537,6 +570,7 @@ export default function Page(p: Props) {
                     {t("ویرایش", "Edit")}
                   </button>
                   <button
+                    className="danger"
                     onClick={() =>
                       confirm(t("حذف شود؟", "Delete?")) &&
                       save((d) => {
@@ -601,35 +635,12 @@ export default function Page(p: Props) {
               </button>
             ))}
             {duration}
-            <p>
-              <label>
-                {t("یادآوری چشم (دقیقه)", "Eye break (minutes)")}
-                <select
-                  value={f.eyes}
-                  onChange={(e) => {
-                    const n = +e.target.value;
-                    save((d) => {
-                      d.focus.eyes = n;
-                    });
-                  }}
-                >
-                  {[0, 5, 20].map((n) => (
-                    <option key={n}>{n}</option>
-                  ))}
-                </select>
-              </label>
-            </p>
-            {!!f.end &&
-              !!f.eyes &&
-              now - f.start >= 60000 * f.eyes &&
-              (now - f.start) % (60000 * f.eyes) < 20000 && (
-                <article role="status">
-                  {t(
-                    "۲۰ ثانیه به فاصله ۶ متری نگاه کن",
-                    "Look 20 feet away for 20 seconds",
-                  )}
-                </article>
+            <small>
+              {t(
+                "لکس هر ۱۵ دقیقه استراحت چشم را یادآوری می‌کند.",
+                "Lex will remind you to rest your eyes every 15 minutes.",
               )}
+            </small>
           </>
         );
       }
@@ -753,7 +764,16 @@ export default function Page(p: Props) {
               </button>
             ) : (
               <>
-                <div className="actions">
+                <button
+                  className="primary wide"
+                  disabled={!pool.length}
+                  onClick={() =>
+                    begin(pool, Math.min(5, pool.length), true, false, 0)
+                  }
+                >
+                  {t("تمرین سریع با بازخورد", "Quick practice with feedback")}
+                </button>
+                <div className="actions exams">
                   {(["choice", "blank"] as const).map((type) => {
                     const list = pool.filter((q) => q.type === type);
                     return (
@@ -780,7 +800,7 @@ export default function Page(p: Props) {
                 </div>
                 <div className="actions">
                   <button
-                    className="primary"
+                    className="quiz"
                     disabled={pool.length < 50}
                     onClick={() => begin(current, 50)}
                   >
@@ -791,12 +811,6 @@ export default function Page(p: Props) {
                     onClick={() => begin(pool, Math.min(pool.length, 20))}
                   >
                     {t("آزمون کوتاه درس", "Lesson quiz")}
-                  </button>
-                  <button
-                    disabled={!pool.length}
-                    onClick={() => begin(pool, Math.min(10, pool.length), true)}
-                  >
-                    {t("تمرین", "Practice")}
                   </button>
                 </div>
                 {pool.length < 50 && (
@@ -840,6 +854,7 @@ export default function Page(p: Props) {
             if (a.id === x.id && !a.done && (!a.end || Date.now() < a.end))
               fn(a);
           });
+        const needsCheck = !q.options.length || q.type === "order";
         const answerWith = (a: string) => {
           check("");
           return update((z) => {
@@ -848,7 +863,11 @@ export default function Page(p: Props) {
         };
         return (
           <article className="question">
-            <progress value={index + 1} max={x.keys.length} />
+            <progress
+              aria-label={t("پاسخ داده‌شده", "Answered")}
+              value={x.keys.filter((k) => x.answers[k]?.trim()).length}
+              max={x.keys.length}
+            />
             <bdi>
               {index + 1}/{x.keys.length}
             </bdi>{" "}
@@ -861,7 +880,6 @@ export default function Page(p: Props) {
             >
               {q.stem}
             </h2>
-            {q.audioRef && <Sound key={id} text={q.audioRef} t={t} />}
             {q.type === "order" && q.reviewStatus === "author" ? (
               <Order {...{ q, t }} value={answer} onChange={answerWith} />
             ) : q.options.length ? (
@@ -884,66 +902,100 @@ export default function Page(p: Props) {
                 onChange={(e) => answerWith(e.target.value)}
               />
             )}
-            {x.practice && answer && !q.options.length && (
-              <button onClick={() => check(id)}>{t("بررسی", "Check")}</button>
+            {x.practice && answer.trim() && needsCheck && checked !== id && (
+              <button className="good wide" onClick={() => check(id)}>
+                {t("بررسی", "Check")}
+              </button>
             )}
-            {x.practice && answer && (!!q.options.length || checked === id) && (
+            {x.practice && answer && (!needsCheck || checked === id) && (
               <Feedback q={q} t={t} motion={motion} reply={answer} />
             )}
-            <p />
-            <button
-              aria-label={t("نشان کردن", "Flag for review")}
-              onClick={() =>
-                update((z) => {
-                  z.flags = z.flags.includes(id)
-                    ? z.flags.filter((k) => k !== id)
-                    : [...z.flags, id];
-                })
-              }
-            >
-              {x.flags.includes(id) ? "★" : "☆"}
-            </button>
-            <button
-              disabled={!index}
-              onClick={() => {
-                I(index - 1);
-                update((a) => {
-                  a.position = index - 1;
-                });
-              }}
-            >
-              {t("قبلی", "Previous")}
-            </button>
-            <button
-              disabled={index + 1 === x.keys.length}
-              onClick={() => {
-                I(index + 1);
-                update((a) => {
-                  a.position = index + 1;
-                });
-              }}
-            >
-              {t("بعدی", "Next")}
-            </button>
-            <button
-              onClick={() => confirm(t("ثبت نهایی؟", "Submit?")) && finish()}
-            >
-              {t("پایان", "Submit")}
-            </button>
-            <p />
-            {x.flags.map((k) => (
-              <button
-                key={k}
-                onClick={() => {
-                  I(x.keys.indexOf(k));
-                  update((a) => {
-                    a.position = x.keys.indexOf(k);
-                  });
-                }}
-              >
-                ★ {x.keys.indexOf(k) + 1}
-              </button>
-            ))}
+            {x.practice ? (
+              <div className="flow">
+                <button
+                  className="quiet"
+                  onClick={() =>
+                    confirm(t("پایان تمرین؟", "End practice?")) && finish()
+                  }
+                >
+                  {t("پایان", "End")}
+                </button>
+                <button
+                  className="primary"
+                  disabled={!answer.trim() || (needsCheck && checked !== id)}
+                  onClick={() => {
+                    if (index + 1 === x.keys.length) return finish();
+                    I(index + 1);
+                    update((a) => (a.position = index + 1));
+                  }}
+                >
+                  {index + 1 === x.keys.length
+                    ? t("نتیجه", "Results")
+                    : t("بعدی", "Next")}
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="flow controls">
+                  <button
+                    aria-label={t("نشان کردن", "Flag for review")}
+                    onClick={() =>
+                      update((z) => {
+                        z.flags = z.flags.includes(id)
+                          ? z.flags.filter((k) => k !== id)
+                          : [...z.flags, id];
+                      })
+                    }
+                  >
+                    {x.flags.includes(id) ? "★" : "☆"}
+                  </button>
+                  <button
+                    disabled={!index}
+                    onClick={() => {
+                      I(index - 1);
+                      update((a) => {
+                        a.position = index - 1;
+                      });
+                    }}
+                  >
+                    {t("قبلی", "Previous")}
+                  </button>
+                  <button
+                    className="primary"
+                    disabled={index + 1 === x.keys.length}
+                    onClick={() => {
+                      I(index + 1);
+                      update((a) => {
+                        a.position = index + 1;
+                      });
+                    }}
+                  >
+                    {t("بعدی", "Next")}
+                  </button>
+                  <button
+                    className="good"
+                    onClick={() =>
+                      confirm(t("ثبت نهایی؟", "Submit?")) && finish()
+                    }
+                  >
+                    {t("پایان", "Submit")}
+                  </button>
+                </div>
+                {x.flags.map((k) => (
+                  <button
+                    key={k}
+                    onClick={() => {
+                      I(x.keys.indexOf(k));
+                      update((a) => {
+                        a.position = x.keys.indexOf(k);
+                      });
+                    }}
+                  >
+                    ★ {x.keys.indexOf(k) + 1}
+                  </button>
+                ))}
+              </>
+            )}
           </article>
         );
       }
@@ -1003,7 +1055,6 @@ export default function Page(p: Props) {
                           : t("نادرست", "Incorrect")}
                   </strong>
                 )}
-                <p dir="auto">{q.audioRef}</p>
                 <p>{q.explanationFa}</p>
                 {q.lemma && (
                   <>
@@ -1139,7 +1190,6 @@ export default function Page(p: Props) {
                   <div dir="ltr" className="example">
                     {q.example || q.explanationFa}
                   </div>
-                  <Sound text={q.lemma || q.stem} t={t} />
                   <button
                     disabled={!!s.cards[q.id]}
                     onClick={() =>
@@ -1184,7 +1234,6 @@ export default function Page(p: Props) {
         "books",
         "exams",
         "grammar",
-        "listening",
         "reading",
         "vocabulary",
         "lessons",
@@ -1199,22 +1248,21 @@ export default function Page(p: Props) {
               {
                 (
                   {
-                    books: t("بخوان و گوش کن", "Read and listen"),
+                    books: t("بخوان و کشف کن", "Read and discover"),
                     exams: t("خودت را بسنج", "Test yourself"),
                     grammar: t("جمله بساز", "Build a sentence"),
                     lessons: t("سه درس، ۳۳ مبحث", "Three lessons, 33 topics"),
                     reading: t("ایدهٔ اصلی را پیدا کن", "Find the main idea"),
-                    listening: t("به جزئیات دقت کن", "Listen for details"),
                     vocabulary: t("واژه‌ها در جمله", "Words in context"),
                     workbook: t("نوبت تمرین توست", "Your turn"),
                     writing: t("از واژه تا جمله", "From words to sentences"),
                     conversation: t("گفت‌وگو را شروع کن", "Start talking"),
-                    pronunciation: t("گوش کن و تکرار کن", "Listen and repeat"),
+                    pronunciation: t("بلند بخوان", "Read aloud"),
                   } as Record<string, string>
                 )[r]
               }
             </strong>
-            {["reading", "listening", "vocabulary", "workbook"].includes(r) && (
+            {["reading", "vocabulary", "workbook"].includes(r) && (
               <a
                 className="lessonlink"
                 href={
@@ -1222,7 +1270,6 @@ export default function Page(p: Props) {
                   (
                     {
                       reading: "read",
-                      listening: "listen",
                       vocabulary: "words",
                       workbook: "local",
                     } as Record<string, string>
@@ -1233,7 +1280,18 @@ export default function Page(p: Props) {
               </a>
             )}
           </div>
-          <img src={img(r)} alt="" />
+          <img
+            src={img(
+              (
+                {
+                  books: "scholar",
+                  exams: "champion",
+                  lessons: "planner",
+                } as Record<string, string>
+              )[r] || r,
+            )}
+            alt=""
+          />
         </div>
       )}
       {guided.includes(r) && <Guide {...p} begin={begin} />}

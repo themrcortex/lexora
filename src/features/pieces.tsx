@@ -96,6 +96,7 @@ export function Feedback({
   }, [q, reply, motion, ok]);
   return (
     <div className="example" role="status" ref={node}>
+      {ok && <Celebrate motion={motion} />}
       <strong>
         {ok
           ? t("✓ درست بود", "✓ Correct")

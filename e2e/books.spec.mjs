@@ -1,3 +1,6 @@
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("lexora.name", "آوا"));
+});
 import { test, expect } from "@playwright/test";
 test.use({ viewport: { width: 360, height: 800 } });
 test("local book import, select, persistence, word pages and deletion", async ({
@@ -7,13 +10,11 @@ test("local book import, select, persistence, word pages and deletion", async ({
   await p.getByText("کتاب‌های من", { exact: true }).click();
   const fixture = [Array(112).fill("Student"), Array(64).fill("Workbook")];
   fixture[1][26] = "My sample page";
-  await p
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "books.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(fixture)),
-    });
+  await p.locator("input[type=file]").setInputFiles({
+    name: "books.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(fixture)),
+  });
   await p.locator("select").selectOption("227");
   await expect(p.locator("pre")).toHaveText("My sample page");
   await p.reload();
@@ -26,21 +27,13 @@ test("local book import, select, persistence, word pages and deletion", async ({
   await p.getByText("حذف کتاب‌ها از مرورگر").click();
   await expect(p.locator("pre")).toHaveCount(0);
 });
-test("answer variants, audio and grammar", async ({ page: p }) => {
+test("answer variants, confetti and grammar", async ({ page: p }) => {
   await p.goto("./#books");
   await p.locator("form input").first().fill("۹.");
-  await p.locator("form button").first().click();
+  await p.locator("main form button").first().click();
   await expect(p.locator("form strong").first()).toContainText("درست");
-  await p.locator('a[href="#books:listen"]').click();
-  await p.locator(".sound button").first().click();
-  await expect
-    .poll(() =>
-      p
-        .locator("audio")
-        .first()
-        .evaluate((a) => a.currentTime),
-    )
-    .toBeGreaterThan(0);
+  await expect(p.locator("audio")).toHaveCount(0);
+  await expect(p.locator("canvas")).toHaveCount(1);
   await p.locator('a[href="#lesson/topic:v2-1-6"]').first().click();
   await expect(p.locator("main")).toContainText("Countable");
 });

@@ -1,0 +1,33 @@
+[WebServer] (node:24736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 22 tests using 2 workers
+
+(node:24744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24745) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 e2e/app.spec.mjs:40:3 › layout 390 (7.8s)
+  ✓   1 e2e/books.spec.mjs:6:1 › local book import, select, persistence, word pages and deletion (9.5s)
+  ✓   4 e2e/books.spec.mjs:30:1 › answer variants, confetti and grammar (2.9s)
+  ✓   3 e2e/app.spec.mjs:40:3 › layout 820 (4.9s)
+  ✓   5 e2e/books.spec.mjs:41:3 › timed exam تستی (4.2s)
+  ✓   7 e2e/books.spec.mjs:41:3 › timed exam پاسخ کوتاه (1.9s)
+  ✓   6 e2e/app.spec.mjs:40:3 › layout 1440 (6.3s)
+  ✓   9 e2e/app.spec.mjs:58:1 › offline exam (6.5s)
+  ✓   8 e2e/flow.spec.mjs:12:1 › actual topic to 5 answers, reload, mistakes and review (6.8s)
+  ✓  11 e2e/flow.spec.mjs:40:1 › bundled 50 timed answers and resume (4.9s)
+  ✓  10 e2e/app.spec.mjs:83:1 › tools (7.2s)
+  ✓  12 e2e/flow.spec.mjs:58:1 › dictionary no-match, no audio, keyboard flip, persisted due (2.9s)
+  ✓  13 e2e/app.spec.mjs:115:1 › axe (3.2s)
+  ✓  15 e2e/app.spec.mjs:123:1 › personal entry (4.1s)
+  ✓  14 e2e/flow.spec.mjs:79:1 › four games score once each (7.8s)
+  ✓  16 e2e/app.spec.mjs:134:1 › school cutoff and independent progress (5.9s)
+  ✓  17 e2e/flow.spec.mjs:99:1 › navigation and settings persistence, invalid import retains notes (9.5s)
+  ✓  18 e2e/lex.spec.mjs:2:1 › slides, name, 15-minute eye reminders and return (5.0s)
+  ✓  20 e2e/lex.spec.mjs:25:1 › practice has a single forward action and feedback (3.2s)
+  ✓  19 e2e/flow.spec.mjs:136:1 › rapid deep links, focus restoration, blocked simulation (3.8s)
+  ✓  21 e2e/flow.spec.mjs:162:1 › installed cache has manifest without speech, offline topic survives cold reload (1.7s)
+  ✓  22 e2e/flow.spec.mjs:192:1 › keyboard, formula and deep link fallback (1.8s)
+
+  22 passed (1.0m)

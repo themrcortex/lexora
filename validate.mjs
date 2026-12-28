@@ -1,14 +1,11 @@
 import map from "./curriculum-map.json" with { type: "json" };
 import bank from "./bank.json" with { type: "json" };
-import speech from "./src/content/speech.json" with { type: "json" };
-import fs from "node:fs";
 import assert from "node:assert/strict";
 for (const [k, n] of Object.entries({
   grammar: 180,
   vocabulary: 150,
-  reading: 90,
+  reading: 150,
   writing: 60,
-  listening: 60,
   mixed: 60,
 })) {
   const a = bank.filter((q) => q.category === k).length;
@@ -18,7 +15,7 @@ for (const [k, n] of Object.entries({
 for (const k of ["id", "stem"])
   assert.equal(new Set(bank.map((q) => q[k].trim().toLowerCase())).size, 600);
 for (const q of bank) {
-  assert(
+  assert(!q.audioRef);assert(
     map.topics.some((t) => t.id === q.topicId) &&
       q.correctAnswer &&
       q.explanationFa &&
@@ -28,10 +25,6 @@ for (const q of bank) {
     assert(
       q.options.includes(q.correctAnswer) &&
         new Set(q.options).size === q.options.length,
-    );
-  if (q.category === "listening")
-    assert(
-      fs.statSync("public/speech/" + speech[q.audioRef] + ".wav").size > 1000,
     );
 }
 for (const t of map.topics)

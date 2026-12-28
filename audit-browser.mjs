@@ -21,6 +21,7 @@ await p.addInitScript({
     fs.readFileSync("node_modules/web-vitals/dist/web-vitals.iife.js", "utf8") +
     "\nwindow.webVitals=webVitals;",
 });
+await p.addInitScript(()=>localStorage.setItem("lexora.name","آوا"));
 await p.goto(base + "#dashboard");
 await p.locator(".hero").waitFor();
 await p.evaluate(() => {
@@ -59,7 +60,7 @@ fs.writeFileSync(
 await p.emulateMedia({ reducedMotion: "reduce" });
 await p.evaluate(fs.readFileSync("node_modules/axe-core/axe.min.js", "utf8"));
 const reports = {};
-for (const route of "dashboard menu lessons flashcards focus exams dictionary games notes mistakes analytics settings vocabulary grammar reading listening writing conversation workbook pronunciation results lesson/topic:v2-1-6 exam/session".split(
+for (const route of "dashboard menu books lessons flashcards focus exams dictionary games notes mistakes analytics settings vocabulary grammar reading writing conversation workbook pronunciation results lesson/topic:v2-1-6 exam/session".split(
   " ",
 )) {
   await p.goto(base + "#" + route);

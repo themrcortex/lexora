@@ -285,5 +285,11 @@ for i,(w,ipa,fa,ex) in enumerate([
  q.update(lemma=w,meaning=fa,ipa='/'+ipa+'/',pos='adjective',example=ex,teaching='simple · simply' if i==1 else w+' · '+q['correctAnswer'])
 levels=['basic']*180+['medium']*270+['advanced']*150
 for q in sorted(bank,key=lambda q:(q['type']=='order' or 'likely purpose' in q['stem'],not q['options'],len(q['stem']))):q['difficulty']=levels.pop(0)
+for q in bank:
+ if q['category']=='listening':
+  text=q.pop('audioRef')
+  q['category']='reading'
+  q['stem']=text+'\n'+q['stem'].split('. ')[-1]
+  q['explanationFa']=q['explanationFa'].replace('گزارش صوتی','متن').replace('آغاز فایل','آغاز متن')
 json.dump(bank,open('bank.json','w'),ensure_ascii=False,indent=1)
 print(collections.Counter(q['category'] for q in bank),len(set(q['stem'] for q in bank)))

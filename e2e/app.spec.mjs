@@ -1,3 +1,6 @@
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("lexora.name", "آوا"));
+});
 import { offline } from "./persistent.mjs";
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
@@ -66,9 +69,9 @@ offline("offline exam", async ({ page: p, context: c }) => {
   await expect(p.locator("button.selected")).toHaveText("yes");
   await expect(p.locator("article")).toContainText("/50");
   await p.getByText("پایان").click();
-  await expect(p.locator("h2")).toHaveText("1 / 50");
+  await expect(p.locator("main h2")).toHaveText("1 / 50");
   await p.reload();
-  await expect(p.locator("h2")).toHaveText("1 / 50");
+  await expect(p.locator("main h2")).toHaveText("1 / 50");
   await p.goto("./#settings");
   const dl = p.waitForEvent("download");
   await p.getByText("پشتیبان", { exact: true }).click();
@@ -120,9 +123,9 @@ test("axe", async ({ page: p }) => {
 test("personal entry", async ({ page: p }) => {
   await p.goto("./#settings");
   await p.locator("summary").click();
-  for (const k of ["lesson", "topic", "word", "meaning", "hint"])
+  for (const k of ["topic", "word", "meaning", "sentence"])
     await p.locator("[name=" + k + "]").fill("demo" + k);
-  await p.locator("form button").click();
+  await p.locator(".creator button").click();
   await p.getByText("ذخیره شد").waitFor();
   await p.goto("./#flashcards");
   await p.getByText("demoword").click();

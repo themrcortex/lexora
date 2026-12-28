@@ -14,7 +14,7 @@ const b = await { chromium, webkit, firefox }[engine].launch(
   out = root + engine + ".jsonl";
 fs.writeFileSync(out, "");
 const routes =
-  "dashboard menu lessons flashcards focus exams dictionary games notes mistakes analytics settings vocabulary grammar reading listening writing conversation workbook pronunciation results lesson/topic exam/session".split(
+  "dashboard menu books lessons flashcards focus exams dictionary games notes mistakes analytics settings vocabulary grammar reading writing conversation workbook pronunciation results lesson/topic exam/session".split(
     " ",
   );
 const topics = JSON.parse(fs.readFileSync("curriculum-map.json")).topics;
@@ -38,7 +38,8 @@ for (const [width, height] of profiles) {
   p.on("console", (m) => {
     if (m.type() === "error") console.log(m.text().slice(0, 135));
   });
-  await p.goto(base + "#settings");
+  await p.addInitScript(()=>localStorage.setItem("lexora.name","آوا"));
+await p.goto(base + "#settings");
   await p.locator("summary").waitFor();
   for (const [en, theme] of [
     [false, "light"],

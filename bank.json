@@ -10830,10 +10830,10 @@
   "id": "qClay31_481",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen to the report about language learning. Which location did Ana mention?",
+  "category": "reading",
+  "stem": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.\nWhich location did Ana mention?",
   "correctAnswer": "bookshop",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. bookshop — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. bookshop — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
   "options": [
    "bookshop",
    "camp",
@@ -10847,17 +10847,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples."
+  "maxScore": 1
  },
  {
   "id": "qClay31_482",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the bookshop. Did Sara give the talk?",
+  "category": "reading",
+  "stem": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.\nDid Sara give the talk?",
   "correctAnswer": "False",
-  "explanationFa": "نام گوینده در آغاز فایل Ana است.",
+  "explanationFa": "نام گوینده در آغاز متن Ana است.",
   "options": [
    "True",
    "False"
@@ -10869,17 +10868,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples."
+  "maxScore": 1
  },
  {
   "id": "qClay31_483",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "What did Ana speak about at the bookshop?",
+  "category": "reading",
+  "stem": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.\nWhat did Ana speak about at the bookshop?",
   "correctAnswer": "language learning",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. language learning — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. language learning — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
   "options": [
    "travel phrases",
    "running",
@@ -10893,17 +10891,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples."
+  "maxScore": 1
  },
  {
   "id": "qClay31_484",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Identify the object in the language learning report by Ana.",
+  "category": "reading",
+  "stem": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.\nIdentify the object in the language learning report by Ana.",
   "correctAnswer": "a dictionary",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a dictionary — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a dictionary — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
   "options": [
    "a key",
    "a dictionary",
@@ -10917,17 +10914,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples."
+  "maxScore": 1
  },
  {
   "id": "qClay31_485",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Why did Ana use a dictionary in this situation?",
+  "category": "reading",
+  "stem": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.\nWhy did Ana use a dictionary in this situation?",
   "correctAnswer": "check meanings",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. check meanings — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. check meanings — Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples.",
   "options": [
    "prevent confusion",
    "prepare for a conversation",
@@ -10941,17 +10937,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ana gave a short talk at the bookshop about language learning. She was confused by unfamiliar words. She bought a dictionary with clear examples."
+  "maxScore": 1
  },
  {
   "id": "qClay31_486",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen to the report about travel phrases. Which location did Tom mention?",
+  "category": "reading",
+  "stem": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.\nWhich location did Tom mention?",
   "correctAnswer": "airport",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. airport — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. airport — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
   "options": [
    "airport",
    "festival",
@@ -10965,17 +10960,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice."
+  "maxScore": 1
  },
  {
   "id": "qClay31_487",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the airport. Did Tom give the talk?",
+  "category": "reading",
+  "stem": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.\nDid Tom give the talk?",
   "correctAnswer": "True",
-  "explanationFa": "نام گوینده در آغاز فایل Tom است.",
+  "explanationFa": "نام گوینده در آغاز متن Tom است.",
   "options": [
    "True",
    "False"
@@ -10987,17 +10981,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice."
+  "maxScore": 1
  },
  {
   "id": "qClay31_488",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "What did Tom speak about at the airport?",
+  "category": "reading",
+  "stem": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.\nWhat did Tom speak about at the airport?",
   "correctAnswer": "travel phrases",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. travel phrases — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. travel phrases — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
   "options": [
    "breakfast",
    "travel phrases",
@@ -11011,17 +11004,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice."
+  "maxScore": 1
  },
  {
   "id": "qClay31_489",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Identify the object in the travel phrases report by Tom.",
+  "category": "reading",
+  "stem": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.\nIdentify the object in the travel phrases report by Tom.",
   "correctAnswer": "a card",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a card — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a card — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
   "options": [
    "a card",
    "a bag",
@@ -11035,17 +11027,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice."
+  "maxScore": 1
  },
  {
   "id": "qClay31_490",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Why did Tom use a card in this situation?",
+  "category": "reading",
+  "stem": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.\nWhy did Tom use a card in this situation?",
   "correctAnswer": "prepare for a conversation",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. prepare for a conversation — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. prepare for a conversation — Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice.",
   "options": [
    "prepare for a conversation",
    "save time",
@@ -11059,17 +11050,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Tom gave a short talk at the airport about travel phrases. He was nervous about speaking Persian. He wrote three greetings on a card to practice."
+  "maxScore": 1
  },
  {
   "id": "qClay31_491",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen to the report about spelling. Which location did Sara mention?",
+  "category": "reading",
+  "stem": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.\nWhich location did Sara mention?",
   "correctAnswer": "classroom",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. classroom — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. classroom — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
   "options": [
    "classroom",
    "hotel",
@@ -11083,17 +11073,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes."
+  "maxScore": 1
  },
  {
   "id": "qClay31_492",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the classroom. Did Yas give the talk?",
+  "category": "reading",
+  "stem": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.\nDid Yas give the talk?",
   "correctAnswer": "False",
-  "explanationFa": "نام گوینده در آغاز فایل Sara است.",
+  "explanationFa": "نام گوینده در آغاز متن Sara است.",
   "options": [
    "True",
    "False"
@@ -11105,17 +11094,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes."
+  "maxScore": 1
  },
  {
   "id": "qClay31_493",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "What did Sara speak about at the classroom?",
+  "category": "reading",
+  "stem": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.\nWhat did Sara speak about at the classroom?",
   "correctAnswer": "spelling",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. spelling — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. spelling — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
   "options": [
    "sun safety",
    "spelling",
@@ -11129,17 +11117,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes."
+  "maxScore": 1
  },
  {
   "id": "qClay31_494",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Identify the object in the spelling report by Sara.",
+  "category": "reading",
+  "stem": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.\nIdentify the object in the spelling report by Sara.",
   "correctAnswer": "a game",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a game — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a game — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
   "options": [
    "a ruler",
    "a game",
@@ -11153,17 +11140,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes."
+  "maxScore": 1
  },
  {
   "id": "qClay31_495",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Why did Sara use a game in this situation?",
+  "category": "reading",
+  "stem": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.\nWhy did Sara use a game in this situation?",
   "correctAnswer": "make learning fun",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. make learning fun — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. make learning fun — Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes.",
   "options": [
    "measure the pieces",
    "avoid direct sunlight",
@@ -11177,17 +11163,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Sara gave a short talk at the classroom about spelling. Her pupils found spelling boring. She invented a game with letters and team prizes."
+  "maxScore": 1
  },
  {
   "id": "qClay31_496",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen to the report about room numbers. Which location did Owen mention?",
+  "category": "reading",
+  "stem": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.\nWhich location did Owen mention?",
   "correctAnswer": "hotel",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. hotel — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. hotel — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
   "options": [
    "farm",
    "hotel",
@@ -11201,17 +11186,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall."
+  "maxScore": 1
  },
  {
   "id": "qClay31_497",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the hotel. Did Owen give the talk?",
+  "category": "reading",
+  "stem": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.\nDid Owen give the talk?",
   "correctAnswer": "True",
-  "explanationFa": "نام گوینده در آغاز فایل Owen است.",
+  "explanationFa": "نام گوینده در آغاز متن Owen است.",
   "options": [
    "True",
    "False"
@@ -11223,17 +11207,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall."
+  "maxScore": 1
  },
  {
   "id": "qClay31_498",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "What did Owen speak about at the hotel?",
+  "category": "reading",
+  "stem": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.\nWhat did Owen speak about at the hotel?",
   "correctAnswer": "room numbers",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. room numbers — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. room numbers — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
   "options": [
    "room numbers",
    "fresh food",
@@ -11247,17 +11230,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall."
+  "maxScore": 1
  },
  {
   "id": "qClay31_499",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Identify the object in the room numbers report by Owen.",
+  "category": "reading",
+  "stem": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.\nIdentify the object in the room numbers report by Owen.",
   "correctAnswer": "a key",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a key — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a key — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
   "options": [
    "a blender",
    "a box",
@@ -11271,17 +11253,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall."
+  "maxScore": 1
  },
  {
   "id": "qClay31_500",
   "lesson": "1",
   "topicId": "v2-1-8",
-  "category": "listening",
-  "stem": "Why did Owen use a key in this situation?",
+  "category": "reading",
+  "stem": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.\nWhy did Owen use a key in this situation?",
   "correctAnswer": "prevent confusion",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. prevent confusion — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. prevent confusion — Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall.",
   "options": [
    "prevent confusion",
    "preserve old songs",
@@ -11295,17 +11276,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Owen gave a short talk at the hotel about room numbers. Guests sometimes entered the wrong hall. He attached a colored label to each key to match the hall."
+  "maxScore": 1
  },
  {
   "id": "qClay31_501",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen to the report about breakfast. Which location did Yas mention?",
+  "category": "reading",
+  "stem": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.\nWhich location did Yas mention?",
   "correctAnswer": "kitchen",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. kitchen — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. kitchen — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
   "options": [
    "camp",
    "beach",
@@ -11319,17 +11299,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds."
+  "maxScore": 1
  },
  {
   "id": "qClay31_502",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the kitchen. Did Lily give the talk?",
+  "category": "reading",
+  "stem": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.\nDid Lily give the talk?",
   "correctAnswer": "False",
-  "explanationFa": "نام گوینده در آغاز فایل Yas است.",
+  "explanationFa": "نام گوینده در آغاز متن Yas است.",
   "options": [
    "True",
    "False"
@@ -11341,17 +11320,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds."
+  "maxScore": 1
  },
  {
   "id": "qClay31_503",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "What did Yas speak about at the kitchen?",
+  "category": "reading",
+  "stem": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.\nWhat did Yas speak about at the kitchen?",
   "correctAnswer": "breakfast",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. breakfast — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. breakfast — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
   "options": [
    "breakfast",
    "sculpture",
@@ -11365,17 +11343,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds."
+  "maxScore": 1
  },
  {
   "id": "qClay31_504",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Identify the object in the breakfast report by Yas.",
+  "category": "reading",
+  "stem": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.\nIdentify the object in the breakfast report by Yas.",
   "correctAnswer": "a blender",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a blender — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a blender — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
   "options": [
    "a blender",
    "a bell",
@@ -11389,17 +11366,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds."
+  "maxScore": 1
  },
  {
   "id": "qClay31_505",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Why did Yas use a blender in this situation?",
+  "category": "reading",
+  "stem": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.\nWhy did Yas use a blender in this situation?",
   "correctAnswer": "save time",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. save time — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. save time — Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds.",
   "options": [
    "signal the start",
    "try an idea first",
@@ -11413,17 +11389,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Yas gave a short talk at the kitchen about breakfast. She had little time before school. A blender helped her make a fruit drink in seconds."
+  "maxScore": 1
  },
  {
   "id": "qClay31_506",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen to the report about sun safety. Which location did Dan mention?",
+  "category": "reading",
+  "stem": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.\nWhich location did Dan mention?",
   "correctAnswer": "beach",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. beach — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. beach — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
   "options": [
    "farm",
    "library",
@@ -11437,17 +11412,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face."
+  "maxScore": 1
  },
  {
   "id": "qClay31_507",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the beach. Did Dan give the talk?",
+  "category": "reading",
+  "stem": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.\nDid Dan give the talk?",
   "correctAnswer": "True",
-  "explanationFa": "نام گوینده در آغاز فایل Dan است.",
+  "explanationFa": "نام گوینده در آغاز متن Dan است.",
   "options": [
    "True",
    "False"
@@ -11459,17 +11433,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face."
+  "maxScore": 1
  },
  {
   "id": "qClay31_508",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "What did Dan speak about at the beach?",
+  "category": "reading",
+  "stem": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.\nWhat did Dan speak about at the beach?",
   "correctAnswer": "sun safety",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. sun safety — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. sun safety — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
   "options": [
    "fresh food",
    "sun safety",
@@ -11483,17 +11456,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face."
+  "maxScore": 1
  },
  {
   "id": "qClay31_509",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Identify the object in the sun safety report by Dan.",
+  "category": "reading",
+  "stem": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.\nIdentify the object in the sun safety report by Dan.",
   "correctAnswer": "a hat",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a hat — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a hat — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
   "options": [
    "a box",
    "a bag",
@@ -11507,17 +11479,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face."
+  "maxScore": 1
  },
  {
   "id": "qClay31_510",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Why did Dan use a hat in this situation?",
+  "category": "reading",
+  "stem": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.\nWhy did Dan use a hat in this situation?",
   "correctAnswer": "avoid direct sunlight",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. avoid direct sunlight — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. avoid direct sunlight — Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face.",
   "options": [
    "guide readers",
    "avoid direct sunlight",
@@ -11531,17 +11502,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Dan gave a short talk at the beach about sun safety. He planned to walk at noon. He packed a hat with a wide edge to shade his face."
+  "maxScore": 1
  },
  {
   "id": "qClay31_511",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen to the report about fresh food. Which location did Lily mention?",
+  "category": "reading",
+  "stem": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.\nWhich location did Lily mention?",
   "correctAnswer": "farm",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. farm — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. farm — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
   "options": [
    "shop",
    "station",
@@ -11555,17 +11525,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors."
+  "maxScore": 1
  },
  {
   "id": "qClay31_512",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the farm. Did Iris give the talk?",
+  "category": "reading",
+  "stem": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.\nDid Iris give the talk?",
   "correctAnswer": "False",
-  "explanationFa": "نام گوینده در آغاز فایل Lily است.",
+  "explanationFa": "نام گوینده در آغاز متن Lily است.",
   "options": [
    "True",
    "False"
@@ -11577,17 +11546,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors."
+  "maxScore": 1
  },
  {
   "id": "qClay31_513",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "What did Lily speak about at the farm?",
+  "category": "reading",
+  "stem": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.\nWhat did Lily speak about at the farm?",
   "correctAnswer": "fresh food",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. fresh food — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. fresh food — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
   "options": [
    "wooden toys",
    "fresh food",
@@ -11601,17 +11569,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors."
+  "maxScore": 1
  },
  {
   "id": "qClay31_514",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Identify the object in the fresh food report by Lily.",
+  "category": "reading",
+  "stem": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.\nIdentify the object in the fresh food report by Lily.",
   "correctAnswer": "a box",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a box — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a box — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
   "options": [
    "a ruler",
    "a box",
@@ -11625,17 +11592,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors."
+  "maxScore": 1
  },
  {
   "id": "qClay31_515",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Why did Lily use a box in this situation?",
+  "category": "reading",
+  "stem": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.\nWhy did Lily use a box in this situation?",
   "correctAnswer": "share fruit",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. share fruit — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. share fruit — Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors.",
   "options": [
    "signal the start",
    "share fruit",
@@ -11649,17 +11615,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Lily gave a short talk at the farm about fresh food. Her family had more apples than they could eat. She packed a box for the neighbors."
+  "maxScore": 1
  },
  {
   "id": "qClay31_516",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen to the report about running. Which location did Navid mention?",
+  "category": "reading",
+  "stem": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.\nWhich location did Navid mention?",
   "correctAnswer": "camp",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. camp — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. camp — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
   "options": [
    "festival",
    "camp",
@@ -11673,17 +11638,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race."
+  "maxScore": 1
  },
  {
   "id": "qClay31_517",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the camp. Did Navid give the talk?",
+  "category": "reading",
+  "stem": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.\nDid Navid give the talk?",
   "correctAnswer": "True",
-  "explanationFa": "نام گوینده در آغاز فایل Navid است.",
+  "explanationFa": "نام گوینده در آغاز متن Navid است.",
   "options": [
    "True",
    "False"
@@ -11695,17 +11659,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race."
+  "maxScore": 1
  },
  {
   "id": "qClay31_518",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "What did Navid speak about at the camp?",
+  "category": "reading",
+  "stem": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.\nWhat did Navid speak about at the camp?",
   "correctAnswer": "running",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. running — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. running — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
   "options": [
    "sign language",
    "running",
@@ -11719,17 +11682,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race."
+  "maxScore": 1
  },
  {
   "id": "qClay31_519",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Identify the object in the running report by Navid.",
+  "category": "reading",
+  "stem": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.\nIdentify the object in the running report by Navid.",
   "correctAnswer": "a bell",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a bell — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a bell — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
   "options": [
    "a recorder",
    "a video",
@@ -11743,17 +11705,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race."
+  "maxScore": 1
  },
  {
   "id": "qClay31_520",
   "lesson": "2",
   "topicId": "v2-2-8",
-  "category": "listening",
-  "stem": "Why did Navid use a bell in this situation?",
+  "category": "reading",
+  "stem": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.\nWhy did Navid use a bell in this situation?",
   "correctAnswer": "signal the start",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. signal the start — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. signal the start — Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race.",
   "options": [
    "avoid breaking the gift",
    "signal the start",
@@ -11767,17 +11728,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Navid gave a short talk at the camp about running. The runners needed a clear signal to start. He rang a bell at the beginning of each race."
+  "maxScore": 1
  },
  {
   "id": "qClay31_521",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen to the report about handmade gifts. Which location did Iris mention?",
+  "category": "reading",
+  "stem": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.\nWhich location did Iris mention?",
   "correctAnswer": "festival",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. festival — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. festival — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
   "options": [
    "market",
    "college",
@@ -11791,17 +11751,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home."
+  "maxScore": 1
  },
  {
   "id": "qClay31_522",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the festival. Did Pari give the talk?",
+  "category": "reading",
+  "stem": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.\nDid Pari give the talk?",
   "correctAnswer": "False",
-  "explanationFa": "نام گوینده در آغاز فایل Iris است.",
+  "explanationFa": "نام گوینده در آغاز متن Iris است.",
   "options": [
    "True",
    "False"
@@ -11813,17 +11772,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home."
+  "maxScore": 1
  },
  {
   "id": "qClay31_523",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "What did Iris speak about at the festival?",
+  "category": "reading",
+  "stem": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.\nWhat did Iris speak about at the festival?",
   "correctAnswer": "handmade gifts",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. handmade gifts — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. handmade gifts — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
   "options": [
    "food prices",
    "handmade gifts",
@@ -11837,17 +11795,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home."
+  "maxScore": 1
  },
  {
   "id": "qClay31_524",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Identify the object in the handmade gifts report by Iris.",
+  "category": "reading",
+  "stem": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.\nIdentify the object in the handmade gifts report by Iris.",
   "correctAnswer": "a bag",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a bag — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a bag — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
   "options": [
    "a model",
    "a chart",
@@ -11861,17 +11818,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home."
+  "maxScore": 1
  },
  {
   "id": "qClay31_525",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Why did Iris use a bag in this situation?",
+  "category": "reading",
+  "stem": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.\nWhy did Iris use a bag in this situation?",
   "correctAnswer": "avoid breaking the gift",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. avoid breaking the gift — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. avoid breaking the gift — Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home.",
   "options": [
    "try an idea first",
    "explain prices",
@@ -11885,17 +11841,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Iris gave a short talk at the festival about handmade gifts. Her friend ordered a glass bird. She lined a bag with soft cloth before carrying it home."
+  "maxScore": 1
  },
  {
   "id": "qClay31_526",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen to the report about wooden toys. Which location did Ali mention?",
+  "category": "reading",
+  "stem": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.\nWhich location did Ali mention?",
   "correctAnswer": "shop",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. shop — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. shop — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
   "options": [
    "park",
    "library",
@@ -11909,17 +11864,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood."
+  "maxScore": 1
  },
  {
   "id": "qClay31_527",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the shop. Did Ali give the talk?",
+  "category": "reading",
+  "stem": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.\nDid Ali give the talk?",
   "correctAnswer": "True",
-  "explanationFa": "نام گوینده در آغاز فایل Ali است.",
+  "explanationFa": "نام گوینده در آغاز متن Ali است.",
   "options": [
    "True",
    "False"
@@ -11931,17 +11885,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood."
+  "maxScore": 1
  },
  {
   "id": "qClay31_528",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "What did Ali speak about at the shop?",
+  "category": "reading",
+  "stem": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.\nWhat did Ali speak about at the shop?",
   "correctAnswer": "wooden toys",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. wooden toys — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. wooden toys — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
   "options": [
    "bird names",
    "wooden toys",
@@ -11955,17 +11908,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood."
+  "maxScore": 1
  },
  {
   "id": "qClay31_529",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Identify the object in the wooden toys report by Ali.",
+  "category": "reading",
+  "stem": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.\nIdentify the object in the wooden toys report by Ali.",
   "correctAnswer": "a ruler",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a ruler — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a ruler — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
   "options": [
    "a ruler",
    "a recorder",
@@ -11979,17 +11931,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood."
+  "maxScore": 1
  },
  {
   "id": "qClay31_530",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Why did Ali use a ruler in this situation?",
+  "category": "reading",
+  "stem": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.\nWhy did Ali use a ruler in this situation?",
   "correctAnswer": "measure the pieces",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. measure the pieces — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. measure the pieces — Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood.",
   "options": [
    "guide readers",
    "measure the pieces",
@@ -12003,17 +11954,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Ali gave a short talk at the shop about wooden toys. He needed two wheels of exactly the same size. He used a ruler before cutting the wood."
+  "maxScore": 1
  },
  {
   "id": "qClay31_531",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen to the report about local traditions. Which location did Pari mention?",
+  "category": "reading",
+  "stem": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.\nWhich location did Pari mention?",
   "correctAnswer": "village",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. village — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. village — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
   "options": [
    "village",
    "college",
@@ -12027,17 +11977,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music."
+  "maxScore": 1
  },
  {
   "id": "qClay31_532",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the village. Did Ana give the talk?",
+  "category": "reading",
+  "stem": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.\nDid Ana give the talk?",
   "correctAnswer": "False",
-  "explanationFa": "نام گوینده در آغاز فایل Pari است.",
+  "explanationFa": "نام گوینده در آغاز متن Pari است.",
   "options": [
    "True",
    "False"
@@ -12049,17 +11998,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music."
+  "maxScore": 1
  },
  {
   "id": "qClay31_533",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "What did Pari speak about at the village?",
+  "category": "reading",
+  "stem": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.\nWhat did Pari speak about at the village?",
   "correctAnswer": "local traditions",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. local traditions — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. local traditions — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
   "options": [
    "English menus",
    "local traditions",
@@ -12073,17 +12021,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music."
+  "maxScore": 1
  },
  {
   "id": "qClay31_534",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Identify the object in the local traditions report by Pari.",
+  "category": "reading",
+  "stem": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.\nIdentify the object in the local traditions report by Pari.",
   "correctAnswer": "a recorder",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a recorder — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a recorder — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
   "options": [
    "a list",
    "a model",
@@ -12097,17 +12044,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music."
+  "maxScore": 1
  },
  {
   "id": "qClay31_535",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Why did Pari use a recorder in this situation?",
+  "category": "reading",
+  "stem": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.\nWhy did Pari use a recorder in this situation?",
   "correctAnswer": "preserve old songs",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. preserve old songs — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. preserve old songs — Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music.",
   "options": [
    "make reading easier",
    "help travelers",
@@ -12121,17 +12067,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Pari gave a short talk at the village about local traditions. Older villagers knew songs that few children remembered. She used a recorder to save the music."
+  "maxScore": 1
  },
  {
   "id": "qClay31_536",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen to the report about sculpture. Which location did Max mention?",
+  "category": "reading",
+  "stem": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.\nWhich location did Max mention?",
   "correctAnswer": "college",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. college — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. college — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
   "options": [
    "library",
    "college",
@@ -12145,17 +12090,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper."
+  "maxScore": 1
  },
  {
   "id": "qClay31_537",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Listen for the speaker at the college. Did Max give the talk?",
+  "category": "reading",
+  "stem": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.\nDid Max give the talk?",
   "correctAnswer": "True",
-  "explanationFa": "نام گوینده در آغاز فایل Max است.",
+  "explanationFa": "نام گوینده در آغاز متن Max است.",
   "options": [
    "True",
    "False"
@@ -12167,17 +12111,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper."
+  "maxScore": 1
  },
  {
   "id": "qClay31_538",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "What did Max speak about at the college?",
+  "category": "reading",
+  "stem": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.\nWhat did Max speak about at the college?",
   "correctAnswer": "sculpture",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. sculpture — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. sculpture — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
   "options": [
    "drinking water",
    "sculpture",
@@ -12191,17 +12134,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper."
+  "maxScore": 1
  },
  {
   "id": "qClay31_539",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Identify the object in the sculpture report by Max.",
+  "category": "reading",
+  "stem": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.\nIdentify the object in the sculpture report by Max.",
   "correctAnswer": "a model",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. a model — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. a model — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
   "options": [
    "a model",
    "a video",
@@ -12215,17 +12157,16 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper."
+  "maxScore": 1
  },
  {
   "id": "qClay31_540",
   "lesson": "3",
   "topicId": "v2-3-8",
-  "category": "listening",
-  "stem": "Why did Max use a model in this situation?",
+  "category": "reading",
+  "stem": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.\nWhy did Max use a model in this situation?",
   "correctAnswer": "try an idea first",
-  "explanationFa": "پاسخ با سرنخ‌های گزارش صوتی تطبیق دارد. try an idea first — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
+  "explanationFa": "پاسخ با سرنخ‌های متن تطبیق دارد. try an idea first — Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper.",
   "options": [
    "try an idea first",
    "stay hydrated",
@@ -12239,8 +12180,7 @@
   "sourceRefs": [
    "111230"
   ],
-  "maxScore": 1,
-  "audioRef": "Max gave a short talk at the college about sculpture. His team wanted to test a design before buying stone. He made a model with cheap paper."
+  "maxScore": 1
  },
  {
   "id": "qClay31_541",

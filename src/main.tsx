@@ -1,3 +1,4 @@
+import { Welcome, EyeBreak, profile } from "./features/welcome";
 import React, { useEffect, useState, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { SidebarSimple, Translate, Gear } from "./app/icons";
@@ -9,7 +10,11 @@ import "@fontsource/vazirmatn/arabic-900.css";
 import "@fontsource/plus-jakarta-sans/latin-700.css";
 import "./design/style.css";
 const Page = React.lazy(() => import("./features"));
-function App() {
+function Entry() {
+  const [name, N] = useState(profile);
+  return name ? <App name={name} /> : <Welcome start={N} />;
+}
+function App({ name }: { name: string }) {
   const [s, save, error] = useStore(),
     [hash, H] = useState(location.hash),
     [small, S] = useState(false),
@@ -28,7 +33,6 @@ function App() {
     const update = () => {
       H(location.hash);
       scrollTo(0, 0);
-      window.speechSynthesis?.cancel();
     };
     window.onhashchange = update;
     window.ononline = window.onoffline = () => O(navigator.onLine);
@@ -104,6 +108,7 @@ function App() {
       data-theme={s.theme}
       className={cn("shell", small && "compact", motion && "motion")}
     >
+      <EyeBreak name={name} en={en} />
       <nav>
         <div className="brand" dir="ltr">
           <img alt="" src={img("idle")} />
@@ -133,8 +138,10 @@ function App() {
           <div>
             <h1>
               {r === "dashboard"
-                ? t("سلام، آماده‌ای؟", "Ready to learn?")
-                : routes[r][en ? 2 : 1]}
+                ? t("سلام، " + name + "!", "Hi, " + name + "!")
+                : r === "exam/session" && s.sessions.at(-1)?.practice
+                  ? t("تمرین", "Practice")
+                  : routes[r][en ? 2 : 1]}
             </h1>
           </div>
           <div className="row">
@@ -185,7 +192,7 @@ class Safe extends React.Component<{ children: React.ReactNode }> {
 }
 createRoot(document.getElementById("root")!).render(
   <Safe>
-    <App />
+    <Entry />
   </Safe>,
 );
 if (import.meta.env.PROD && "serviceWorker" in navigator)

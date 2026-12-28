@@ -12,6 +12,7 @@ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sa
 try{
 const context=await b.newContext(),p=await context.newPage()
 const base='http://127.0.0.1:4275/lexora/'
+await p.addInitScript(()=>localStorage.setItem("lexora.name","آوا"));
 await p.goto(base+'#lesson/topic:v2-1-1')
 await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
 await p.getByText('آزمون ۵ سؤالی').click()
