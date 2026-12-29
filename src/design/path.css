@@ -459,14 +459,14 @@ header h1 {
   text-decoration: none;
   padding-inline: 8px;
 }
-.shell .question > progress {
+.shell .question-content > progress {
   display: inline-block;
   vertical-align: middle;
   width: calc(100% - 60px);
   margin: 0 6px 6px;
   clear: none;
 }
-.question > bdi {
+.question-content > bdi {
   display: inline-block;
   margin-inline-start: 8px;
 }
@@ -749,5 +749,110 @@ main[data-skill="exam/session"]:has(.question) header {
   }
   .shell .trail {
     padding-top: 61px;
+  }
+}
+
+/* The prompt and explanation scroll independently of the action. */
+main[data-skill="exam/session"]:has(.practice-question) {
+  max-width: none;
+  padding: 0;
+}
+.shell .practice-question {
+  height: 100dvh;
+  max-width: none;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0;
+}
+.practice-question .question-content {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 36px) 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.practice-question .leave {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.practice-question .prompt img {
+  width: clamp(56px, 18vw, 112px);
+}
+.shell .practice-question .option:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.shell .practice-question .option.option-right {
+  background: #e4f8e9;
+  color: #155834;
+  border-color: #3e9363;
+}
+.shell .practice-question .option.option-wrong {
+  background: #feeded;
+  color: #8d292d;
+  border-color: #c55560;
+}
+.shell .practice-question .practice-actions,
+.shell .practice-question .practice-sheet {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 12px clamp(16px, 4vw, 32px) max(16px, env(safe-area-inset-bottom));
+}
+.shell .practice-question .practice-sheet {
+  display: grid;
+  gap: 12px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  max-height: min(58dvh, 360px);
+  border-radius: 24px 24px 0 0;
+  border-top: 3px solid var(--feedback-border);
+  background: var(--feedback-bg);
+  color: var(--feedback-ink);
+  --feedback-bg: #edf4ff;
+  --feedback-border: #8daadc;
+  --feedback-ink: #274c83;
+  --feedback-action: #295993;
+}
+.shell .practice-sheet.right {
+  --feedback-bg: #e4f8e9;
+  --feedback-border: #7bc598;
+  --feedback-ink: #155834;
+  --feedback-action: #206641;
+}
+.shell .practice-sheet.wrong {
+  --feedback-bg: #feeded;
+  --feedback-border: #e4a0a9;
+  --feedback-ink: #8d292d;
+  --feedback-action: #a13142;
+}
+.sheet-detail {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sheet-verdict {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(17px, 3vw, 21px);
+}
+.sheet-verdict svg,
+.practice-sheet button svg {
+  flex: none;
+}
+.shell .practice-sheet button {
+  margin: 0;
+  color: white;
+  background: var(--feedback-action);
+  border-color: var(--feedback-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion .practice-sheet {
+    animation: feedback-arrive 180ms ease-out both;
+  }
+  @keyframes feedback-arrive {
+    from {
+      transform: translateY(14px);
+      opacity: 0;
+    }
   }
 }

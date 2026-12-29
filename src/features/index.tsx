@@ -92,7 +92,7 @@ export default function Page(p: Props) {
     (q) => q.lemma && q.reviewStatus === "author" && !s.cards[q.id],
   );
   const due = deck.filter((q) => s.cards[q.id].due <= now).length;
-  const [checked, check] = useState("");
+  const advancing = useRef(false);
 
   const x = s.sessions.at(-1),
     active = x && !x.done,
@@ -885,84 +885,114 @@ export default function Page(p: Props) {
               fn(a);
           });
 
-        const answerWith = (a: string) => {
-          check("");
-          return update((z) => {
-            z.answers[id] = a;
+        const reviewed = x.practice && x.checkedAnswer === id;
+        const isOrder = q.type === "order" && q.reviewStatus === "author";
+        const autoCheck = x.practice && q.options.length > 0 && !isOrder;
+        const answerWith = (value: string) =>
+          update((session) => {
+            if (session.checkedAnswer === id) return;
+            session.answers[id] = value;
+            if (autoCheck) session.checkedAnswer = id;
           });
+        const checkAnswer = () =>
+          update((session) => {
+            if (session.answers[id]?.trim()) session.checkedAnswer = id;
+          });
+        const continuePractice = async () => {
+          if (advancing.current) return;
+          advancing.current = true;
+          try {
+            if (index + 1 === x.keys.length) {
+              await finish();
+            } else if (
+              await update((session) => {
+                session.position = index + 1;
+              })
+            ) {
+              I(index + 1);
+              requestAnimationFrame(() =>
+                panel.current?.querySelector("h2")?.focus(),
+              );
+            }
+          } finally {
+            advancing.current = false;
+          }
         };
         return (
-          <article className="question">
-            <a
-              className="leave"
-              aria-label={t("خروج و ذخیره", "Save and leave")}
-              href="#dashboard"
-            >
-              ×
-            </a>
-            <progress
-              aria-label={t("پاسخ داده‌شده", "Answered")}
-              value={x.keys.filter((k) => x.answers[k]?.trim()).length}
-              max={x.keys.length}
-            />
-            <bdi>
-              {index + 1}/{x.keys.length}
-            </bdi>{" "}
-            · {t("بی‌پاسخ", "Blank")}{" "}
-            {x.keys.filter((k) => !x.answers[k]).length} ·{" "}
-            {x.end ? remaining(x.end, now) + "s" : t("بدون زمان", "Untimed")}
-            {q.difficulty === "advanced" && (
-              <strong className="hardTag">
-                {t("تمرین چالشی", "Challenge")}
-              </strong>
-            )}
-            <Answer
-              key={id}
-              q={q}
-              t={t}
-              seed={x.seed + index}
-              value={answer}
-              locked={x.practice && checked === id}
-              onChange={answerWith}
-            />
-            {x.practice && checked === id && (
-              <Feedback q={q} t={t} motion={motion} reply={answer} />
-            )}
+          <article
+            className={x.practice ? "question practice-question" : "question"}
+          >
+            <div className="question-content" key={id}>
+              <a
+                className="leave"
+                aria-label={t("خروج و ذخیره", "Save and leave")}
+                href="#dashboard"
+              >
+                ×
+              </a>
+              <progress
+                aria-label={t("پاسخ داده‌شده", "Answered")}
+                value={x.keys.filter((k) => x.answers[k]?.trim()).length}
+                max={x.keys.length}
+              />
+              <bdi>
+                {index + 1}/{x.keys.length}
+              </bdi>{" "}
+              · {t("بی‌پاسخ", "Blank")}{" "}
+              {x.keys.filter((k) => !x.answers[k]).length} ·{" "}
+              {x.end ? remaining(x.end, now) + "s" : t("بدون زمان", "Untimed")}
+              {q.difficulty === "advanced" && (
+                <strong className="hardTag">
+                  {t("تمرین چالشی", "Challenge")}
+                </strong>
+              )}
+              <Answer
+                key={id}
+                q={q}
+                t={t}
+                seed={x.seed + index}
+                value={answer}
+                locked={reviewed}
+                onSubmit={
+                  x.practice && !autoCheck && !reviewed
+                    ? checkAnswer
+                    : undefined
+                }
+                onChange={answerWith}
+              />
+            </div>
             {x.practice ? (
-              <div className="flow">
-                <button
-                  className="quiet"
-                  onClick={() =>
-                    confirm(t("پایان تمرین؟", "End practice?")) && finish()
-                  }
-                >
-                  {t("پایان", "End")}
-                </button>
-                {checked === id ? (
+              reviewed ? (
+                <Feedback
+                  key={id}
+                  q={q}
+                  t={t}
+                  motion={motion}
+                  reply={answer}
+                  last={index + 1 === x.keys.length}
+                  onNext={continuePractice}
+                />
+              ) : (
+                <div className="flow practice-actions">
                   <button
-                    className="primary"
-                    onClick={() => {
-                      if (index + 1 === x.keys.length) return finish();
-                      check("");
-                      I(index + 1);
-                      scrollTo(0, 0);
-                      update((a) => (a.position = index + 1));
-                    }}
+                    className="quiet"
+                    onClick={() =>
+                      confirm(t("پایان تمرین؟", "End practice?")) && finish()
+                    }
                   >
-                    {index + 1 === x.keys.length
-                      ? t("نتیجه", "Results")
-                      : t("ادامه", "Continue")}
+                    {t("پایان", "End")}
                   </button>
-                ) : (
-                  <button
-                    className="primary"
-                    disabled={!answer.trim()}
-                    onClick={() => check(id)}
-                  >
-                    {t("بررسی پاسخ", "Check")}
-                  </button>
-                )}
-              </div>
+                  {!autoCheck && (
+                    <button
+                      className="primary"
+                      disabled={!answer.trim()}
+                      onClick={checkAnswer}
+                    >
+                      {t("بررسی پاسخ", "Check")}
+                    </button>
+                  )}
+                </div>
+              )
             ) : (
               <>
                 <div className="flow controls">

@@ -3,6 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import type { Q } from "../content";
 import type { Props } from ".";
 import { correct, shuffle } from "../engines";
+import {
+  Article,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle,
+  WarningCircle,
+} from "../app/icons";
 import { img } from "../app/nav";
 export function Order({
   q,
@@ -71,63 +78,52 @@ export function Feedback({
   reply,
   motion,
   t,
+  last,
+  onNext,
 }: {
   q: Q;
   reply: string;
   motion: boolean;
   t: Props["t"];
+  last: boolean;
+  onNext: () => void;
 }) {
-  const node = useRef<HTMLDivElement>(null),
-    ok = correct(q, reply);
-  useEffect(() => {
-    let alive = true,
-      stop = () => {};
-    if (motion && ok !== null)
-      import("gsap").then(({ gsap }) => {
-        if (!alive) return;
-        const ctx = gsap.context(() => {
-          if (ok)
-            gsap.from(node.current, {
-              scale: 0.96,
-              duration: 0.55,
-              ease: "back.out(2)",
-            });
-          else
-            gsap.fromTo(
-              node.current,
-              { x: -4 },
-              { x: 0, duration: 0.08, yoyo: true, repeat: 4, clearProps: "x" },
-            );
-        });
-        stop = () => ctx.revert();
-      });
-    return () => {
-      alive = false;
-      stop();
-    };
-  }, [q, reply, motion, ok]);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => button.current?.focus({ preventScroll: true }), []);
+  const ok = correct(q, reply);
+  const Icon = ok === null ? Article : ok ? CheckCircle : WarningCircle;
+  const Arrow = t("rtl", "ltr") === "rtl" ? ArrowLeft : ArrowRight;
   return (
-    <div
+    <section
       className={
-        "example response " + (ok ? "right" : ok === false ? "wrong" : "sample")
+        "response practice-sheet " +
+        (ok ? "right" : ok === false ? "wrong" : "sample")
       }
-      role="status"
-      ref={node}
     >
       {ok && <Celebrate motion={motion} />}
-      <strong>
-        {ok
-          ? t("✓ درست بود", "✓ Correct")
-          : ok === null
+      <div className="sheet-detail" role="status" tabIndex={0}>
+        <strong className="sheet-verdict">
+          <Icon size={28} />
+          {ok === null
             ? t("نمونه پاسخ", "Sample answer")
-            : t("پاسخ درست", "Correct answer")}
-      </strong>
-      　 <bdi dir="auto">{q.correctAnswer}</bdi>
-      <p dir="rtl" lang="fa">
-        {q.explanationFa}
-      </p>
-      {q.rubric}
-    </div>
+            : ok
+              ? t("درست بود!", "Correct!")
+              : t("پاسخ نادرست بود", "Incorrect")}
+        </strong>
+        <div>
+          {ok === false && <span>{t("پاسخ درست", "Correct answer")} · </span>}
+          <bdi dir="auto">{q.correctAnswer}</bdi>
+        </div>
+        <p dir="rtl" lang="fa">
+          {q.explanationFa}
+        </p>
+        {q.rubric}
+      </div>
+      <button ref={button} className="primary" onClick={onNext}>
+        {last ? t("نتیجه", "Results") : t("ادامه", "Continue")}{" "}
+        <Arrow size={22} />
+      </button>
+    </section>
   );
 }
 export function Celebrate({ motion }: { motion: boolean }) {

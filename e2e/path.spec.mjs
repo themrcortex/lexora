@@ -29,11 +29,19 @@ test("path to pictures, feedback, retry and progress", async ({ page: p }) => {
         )
         .click();
     else await a.locator("input").fill(item.correctAnswer);
-    await a.locator(".primary").click();
+    if (!item.options.length) await a.locator("input").press("Enter");
     await expect(a.locator(i ? ".right" : ".wrong")).toBeVisible();
     expect(
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(375);
+    const sheet = a.locator(".practice-sheet");
+    await expect(sheet.getByRole("button")).toBeFocused();
+    const bounds = await sheet.boundingBox();
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(813);
+    if (i === 0) {
+      await p.reload();
+      await expect(sheet).toBeVisible();
+    }
     await expect(a.locator("fieldset")).toHaveJSProperty("disabled", true);
     await expect(
       a.locator("fieldset button,fieldset input").first(),

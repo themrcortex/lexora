@@ -1,5 +1,5 @@
 import type { Q } from "../content";
-import { shuffle } from "../engines";
+import { correct, shuffle } from "../engines";
 import { Order } from "./pieces";
 import type { Props } from ".";
 export function Answer({
@@ -7,6 +7,7 @@ export function Answer({
   t,
   value,
   onChange,
+  onSubmit,
   locked = false,
   seed = 57,
 }: {
@@ -14,6 +15,7 @@ export function Answer({
   t: Props["t"];
   value: string;
   onChange: (v: string) => void;
+  onSubmit?: () => void;
   locked?: boolean;
   seed?: number;
 }) {
@@ -37,7 +39,9 @@ export function Answer({
           }
           alt=""
         />
-        <h2 dir="auto">{q.stem}</h2>
+        <h2 dir="auto" tabIndex={-1}>
+          {q.stem}
+        </h2>
       </div>
       <fieldset
         disabled={locked}
@@ -52,7 +56,14 @@ export function Answer({
               type="button"
               key={o}
               aria-pressed={value === o}
-              className={(value === o ? "selected " : "") + "option"}
+              className={[
+                "option",
+                value === o && "selected",
+                locked && correct(q, o) && "option-right",
+                locked && value === o && !correct(q, o) && "option-wrong",
+              ]
+                .filter(Boolean)
+                .join(" ")}
               onClick={() => onChange(o)}
             >
               {picture && /^[a-z]+$/.test(o) && (
@@ -68,6 +79,17 @@ export function Answer({
             dir="auto"
             placeholder={t("پاسخت را بنویس…", "Type your answer…")}
             defaultValue={value}
+            onKeyDown={(event) => {
+              if (
+                onSubmit &&
+                event.key === "Enter" &&
+                !event.nativeEvent.isComposing &&
+                !event.repeat
+              ) {
+                event.preventDefault();
+                onSubmit();
+              }
+            }}
             onChange={(e) => onChange(e.target.value)}
           />
         )}

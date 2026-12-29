@@ -19,6 +19,7 @@ const session = z.object({
   end: n,
   practice: z.boolean(),
   workbook: z.boolean().optional(),
+  checkedAnswer: str.optional(),
   study: str.optional(),
   done: n,
 });
@@ -68,6 +69,8 @@ const schema = z
         (x, i) =>
           (x.done || i === s.sessions.length - 1) &&
           (x.position ?? 0) < x.keys.length &&
+          (!x.checkedAnswer ||
+            (x.practice && x.keys.includes(x.checkedAnswer))) &&
           x.flags.every((k) => x.keys.includes(k)) &&
           Object.keys(x.self).every((k) => x.keys.includes(k)) &&
           new Set(x.keys).size === x.keys.length &&
