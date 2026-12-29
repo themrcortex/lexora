@@ -47,7 +47,7 @@ export default function Page(p: Props) {
     [edit, E] = useState(""),
     [msg, M] = useState(""),
     [search, S] = useState(""),
-    [index, I] = useState(0),
+    [examIndex, I] = useState(0),
     [now, N] = useState(Date.now),
     [min, B] = useState(0),
     [pos, P] = useState("");
@@ -62,7 +62,7 @@ export default function Page(p: Props) {
   useEffect(() => {
     let alive = true,
       stop = () => {};
-    if (motion)
+    if (motion && r !== "exam/session")
       import("gsap").then(({ gsap }) => {
         if (alive) {
           const ctx = gsap.context(() => {
@@ -75,7 +75,7 @@ export default function Page(p: Props) {
       alive = false;
       stop();
     };
-  }, [motion]);
+  }, [motion, r]);
   const inRange = within(s.lastPage);
   const all = [...s.bank, ...library],
     by = new Map(all.map((q) => [q.id, q])),
@@ -97,6 +97,7 @@ export default function Page(p: Props) {
   const x = s.sessions.at(-1),
     active = x && !x.done,
     f = s.focus;
+  const index = x?.practice ? (x.position ?? 0) : examIndex;
   const history = s.sessions
     .filter((a) => a.done)
     .flatMap((a) =>
@@ -909,7 +910,6 @@ export default function Page(p: Props) {
                 session.position = index + 1;
               })
             ) {
-              I(index + 1);
               requestAnimationFrame(() =>
                 panel.current?.querySelector("h2")?.focus(),
               );
@@ -964,7 +964,7 @@ export default function Page(p: Props) {
             {x.practice ? (
               reviewed ? (
                 <Feedback
-                  key={id}
+                  key={"feedback-" + id}
                   q={q}
                   t={t}
                   motion={motion}

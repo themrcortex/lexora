@@ -851,8 +851,11 @@ main[data-skill="exam/session"]:has(.practice-question) {
   }
   @keyframes feedback-arrive {
     from {
-      transform: translateY(14px);
+      clip-path: inset(14px 0 0);
       opacity: 0;
+    }
+    to {
+      clip-path: inset(0);
     }
   }
 }

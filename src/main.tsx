@@ -48,7 +48,7 @@ function App({ name }: { name: string }) {
   useEffect(() => {
     let alive = true,
       stop = () => {};
-    if (motion)
+    if (motion && r !== "exam/session")
       Promise.all([
         import("gsap"),
         import("gsap/Flip"),
@@ -102,7 +102,7 @@ function App({ name }: { name: string }) {
       alive = false;
       stop();
     };
-  }, [hash, motion, small, s.theme]);
+  }, [hash, motion, r, small, s.theme]);
   const nav = (k: string) => <NavLink key={k} {...{ k, r, en }} />;
   return (
     <div

@@ -36,8 +36,11 @@ test("path to pictures, feedback, retry and progress", async ({ page: p }) => {
     ).toBeLessThanOrEqual(375);
     const sheet = a.locator(".practice-sheet");
     await expect(sheet.getByRole("button")).toBeFocused();
-    const bounds = await sheet.boundingBox();
-    expect(bounds.y + bounds.height).toBeLessThanOrEqual(813);
+    await expect
+      .poll(() =>
+        sheet.evaluate((element) => element.getBoundingClientRect().bottom),
+      )
+      .toBeLessThanOrEqual(813);
     if (i === 0) {
       await p.reload();
       await expect(sheet).toBeVisible();
