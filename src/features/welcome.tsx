@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { img } from "../app/nav";
 export function profile() {
   try {
     return localStorage.getItem("lexora.name")?.trim().slice(0, 32) || "";
@@ -23,7 +22,7 @@ export function Welcome({ start }: { start: (s: string) => void }) {
     ],
     ["planner", "چی صدات کنم؟", "اسمت فقط توی همین مرورگر می‌مونه."],
   ];
-  const [pic, title, copy] = slides[step];
+  const [, title, copy] = slides[step];
   const touch = useRef(0);
   return (
     <div dir="rtl" data-theme="light" className="shell opening">
@@ -47,7 +46,7 @@ export function Welcome({ start }: { start: (s: string) => void }) {
       >
         <section key={step} aria-live="polite">
           <div className={"scene s" + step}>
-            <img alt="" src={img(pic)} />
+            <img alt="" src={"./art/lex" + [0, 8, 9][step] + ".svg"} />
           </div>
           <div className="dots">
             {slides.map((_, i) => (
@@ -119,7 +118,7 @@ export function EyeBreak({ name, en }: { name: string; en: boolean }) {
   }, []);
   return (
     <dialog ref={ref} aria-labelledby="breaktitle">
-      <img src={img("horizon")} alt="Lex" />
+      <img src="./art/lex4.svg" alt="Lex" />
       <h2 id="breaktitle">
         {en ? "A little break with Lex" : "یه استراحت کوچیک با لِکس"}
       </h2>

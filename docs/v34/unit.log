@@ -1,0 +1,13 @@
+
+> lexora@1.0.0 test
+> vitest run src
+
+
+ RUN  v3.2.7 /workspace/Lexora
+
+ ✓ src/tests/core.test.ts (12 tests) 82ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  05:15:44
+   Duration  1.36s (transform 201ms, setup 0ms, collect 480ms, tests 82ms, environment 0ms, prepare 261ms)

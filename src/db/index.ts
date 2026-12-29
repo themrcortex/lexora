@@ -19,6 +19,7 @@ const session = z.object({
   end: n,
   practice: z.boolean(),
   workbook: z.boolean().optional(),
+  study: str.optional(),
   done: n,
 });
 const schema = z

@@ -1,0 +1,34 @@
+[WebServer] (node:4801) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:4809) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/app.spec.mjs:40:3 › layout 390 (6.9s)
+  ✓   2 e2e/app.spec.mjs:40:3 › layout 820 (3.4s)
+  ✓   3 e2e/app.spec.mjs:40:3 › layout 1440 (1.9s)
+  ✓   4 e2e/app.spec.mjs:58:1 › offline exam (5.6s)
+  ✓   5 e2e/app.spec.mjs:83:1 › tools (8.1s)
+  ✓   6 e2e/app.spec.mjs:115:1 › axe (5.1s)
+  ✓   7 e2e/app.spec.mjs:123:1 › personal entry (4.3s)
+  ✓   8 e2e/app.spec.mjs:134:1 › school cutoff and independent progress (4.8s)
+  ✓   9 e2e/books.spec.mjs:6:1 › local book import, select, persistence, word pages and deletion (4.4s)
+  ✓  10 e2e/books.spec.mjs:30:1 › answer variants, confetti and grammar (4.1s)
+  ✓  11 e2e/books.spec.mjs:41:3 › timed exam تستی (1.9s)
+  ✓  12 e2e/books.spec.mjs:41:3 › timed exam پاسخ کوتاه (1.9s)
+  ✓  13 e2e/flow.spec.mjs:12:1 › actual topic to 5 answers, reload, mistakes and review (7.0s)
+  ✓  14 e2e/flow.spec.mjs:40:1 › bundled 50 timed answers and resume (4.0s)
+  ✓  15 e2e/flow.spec.mjs:58:1 › dictionary no-match, no audio, keyboard flip, persisted due (1.9s)
+  ✓  16 e2e/flow.spec.mjs:79:1 › four games score once each (7.0s)
+  ✓  17 e2e/flow.spec.mjs:99:1 › navigation and settings persistence, invalid import retains notes (9.5s)
+  ✓  18 e2e/flow.spec.mjs:136:1 › rapid deep links, focus restoration, blocked simulation (4.6s)
+  ✓  19 e2e/flow.spec.mjs:162:1 › installed cache has manifest without speech, offline topic survives cold reload (3.0s)
+  ✓  20 e2e/flow.spec.mjs:192:1 › keyboard, formula and deep link fallback (2.2s)
+  ✓  21 e2e/lex.spec.mjs:2:1 › slides, name, 15-minute eye reminders and return (5.3s)
+  ✓  22 e2e/lex.spec.mjs:25:1 › practice has a single forward action and feedback (2.6s)
+  ✓  23 e2e/path.spec.mjs:8:1 › path to pictures, feedback, retry and progress (12.2s)
+  ✓  24 e2e/path.spec.mjs:46:1 › word tiles can be removed then used to finish a sentence (4.6s)
+  ✓  25 e2e/path.spec.mjs:64:1 › five real word pairs, reward once per word (4.5s)
+
+  25 passed (2.1m)

@@ -106,8 +106,8 @@ it("v2 fixture preserves personal ids, intervals and unfinished answers", () => 
 });
 import { library } from "../content/library";
 import { teaching } from "../content/teaching";
-it("scores all 600 authored items, with explicit open exceptions", () => {
-  expect(library).toHaveLength(600);
+it("scores all 636 authored items, with explicit open exceptions", () => {
+  expect(library).toHaveLength(636);
   expect(teaching).toHaveLength(map.topics.length);
   for (const q of library) {
     expect(correct(q, q.correctAnswer)).toBe(q.type === "open" ? null : true);

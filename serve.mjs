@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 const types = {
   webp: "image/webp",
+  svg: "image/svg+xml",
   wav: "audio/wav",
   js: "text/javascript",
   css: "text/css",

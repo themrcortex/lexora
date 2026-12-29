@@ -1,11 +1,21 @@
+import { Pairs } from "./pairs";
 import { Bookshelf, Grammar } from "./books";
 
-import { Order, Feedback, Celebrate } from "./pieces";
+import { Answer } from "./answer";
+import { Feedback, Celebrate } from "./pieces";
 import { Guide, guided } from "./guide";
 import { useEffect, useState, useRef } from "react";
 import { type State, type Save, award, parse } from "../db";
 import { type Q, bank, norm } from "../content";
-import { near, remaining, correct, day, mastery, shuffle } from "../engines";
+import {
+  practiceSet,
+  near,
+  remaining,
+  correct,
+  day,
+  mastery,
+  shuffle,
+} from "../engines";
 import { go, img } from "../app/nav";
 import { Home } from "./home";
 import { library, within, chapter } from "../content/library";
@@ -138,6 +148,15 @@ export default function Page(p: Props) {
         const key = by.get(a.keys[0])!.topicId;
         if (!d.work.includes(key)) d.work.push(key);
       }
+      if (
+        a.study &&
+        a.practice &&
+        a.keys.every(
+          (k) => by.get(k)?.topicId === a.study && a.answers[k]?.trim(),
+        ) &&
+        !d.studied.includes(a.study)
+      )
+        d.studied.push(a.study);
       for (const id of a.keys)
         if (correct(by.get(id)!, a.answers[id])) award(d, id);
     }).then((ok) => ok && go("results"));
@@ -165,6 +184,7 @@ export default function Page(p: Props) {
     practice = false,
     workbook = false,
     minutes = min,
+    study?: string,
   ) => {
     if (active) return go("exam/session");
     if (!list.length || list.length < count)
@@ -176,7 +196,11 @@ export default function Page(p: Props) {
         d.sessions.push({
           seed,
           id: uid(),
-          keys: shuffle(list, seed)
+          study,
+          keys: (practice
+            ? practiceSet(list, count || list.length, seed, latest)
+            : shuffle(list, seed)
+          )
             .slice(0, count || list.length)
             .map((q) => q.id),
           answers: {},
@@ -740,6 +764,8 @@ export default function Page(p: Props) {
         );
       case "books":
         return <Bookshelf {...p} />;
+      case "pairs":
+        return <Pairs {...p} pool={pool} />;
       case "exams":
         return (
           <article>
@@ -773,6 +799,10 @@ export default function Page(p: Props) {
                 >
                   {t("تمرین سریع با بازخورد", "Quick practice with feedback")}
                 </button>
+                <a className="pairLink" href="#pairs">
+                  <img src="./art/bag.svg" alt="" />
+                  {t("جفت‌کردن واژه‌ها", "Match pairs")}
+                </a>
                 <div className="actions exams">
                   {(["choice", "blank"] as const).map((type) => {
                     const list = pool.filter((q) => q.type === type);
@@ -854,7 +884,7 @@ export default function Page(p: Props) {
             if (a.id === x.id && !a.done && (!a.end || Date.now() < a.end))
               fn(a);
           });
-        const needsCheck = !q.options.length || q.type === "order";
+
         const answerWith = (a: string) => {
           check("");
           return update((z) => {
@@ -863,6 +893,13 @@ export default function Page(p: Props) {
         };
         return (
           <article className="question">
+            <a
+              className="leave"
+              aria-label={t("خروج و ذخیره", "Save and leave")}
+              href="#dashboard"
+            >
+              ×
+            </a>
             <progress
               aria-label={t("پاسخ داده‌شده", "Answered")}
               value={x.keys.filter((k) => x.answers[k]?.trim()).length}
@@ -873,41 +910,22 @@ export default function Page(p: Props) {
             </bdi>{" "}
             · {t("بی‌پاسخ", "Blank")}{" "}
             {x.keys.filter((k) => !x.answers[k]).length} ·{" "}
-            {x.end ? remaining(x.end, now) + "s" : "∞"}
-            <h2
-              dir="auto"
-              lang={q.reviewStatus === "author" ? "en" : undefined}
-            >
-              {q.stem}
-            </h2>
-            {q.type === "order" && q.reviewStatus === "author" ? (
-              <Order {...{ q, t }} value={answer} onChange={answerWith} />
-            ) : q.options.length ? (
-              shuffle(q.options, x.seed + index).map((o) => (
-                <button
-                  key={o}
-                  aria-pressed={answer === o}
-                  className={answer === o ? "selected option" : "option"}
-                  onClick={() => answerWith(o)}
-                >
-                  {o}
-                </button>
-              ))
-            ) : (
-              <input
-                key={id}
-                aria-label="Answer"
-                dir="ltr"
-                defaultValue={answer}
-                onChange={(e) => answerWith(e.target.value)}
-              />
+            {x.end ? remaining(x.end, now) + "s" : t("بدون زمان", "Untimed")}
+            {q.difficulty === "advanced" && (
+              <strong className="hardTag">
+                {t("تمرین چالشی", "Challenge")}
+              </strong>
             )}
-            {x.practice && answer.trim() && needsCheck && checked !== id && (
-              <button className="good wide" onClick={() => check(id)}>
-                {t("بررسی", "Check")}
-              </button>
-            )}
-            {x.practice && answer && (!needsCheck || checked === id) && (
+            <Answer
+              key={id}
+              q={q}
+              t={t}
+              seed={x.seed + index}
+              value={answer}
+              locked={x.practice && checked === id}
+              onChange={answerWith}
+            />
+            {x.practice && checked === id && (
               <Feedback q={q} t={t} motion={motion} reply={answer} />
             )}
             {x.practice ? (
@@ -920,19 +938,30 @@ export default function Page(p: Props) {
                 >
                   {t("پایان", "End")}
                 </button>
-                <button
-                  className="primary"
-                  disabled={!answer.trim() || (needsCheck && checked !== id)}
-                  onClick={() => {
-                    if (index + 1 === x.keys.length) return finish();
-                    I(index + 1);
-                    update((a) => (a.position = index + 1));
-                  }}
-                >
-                  {index + 1 === x.keys.length
-                    ? t("نتیجه", "Results")
-                    : t("بعدی", "Next")}
-                </button>
+                {checked === id ? (
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      if (index + 1 === x.keys.length) return finish();
+                      check("");
+                      I(index + 1);
+                      scrollTo(0, 0);
+                      update((a) => (a.position = index + 1));
+                    }}
+                  >
+                    {index + 1 === x.keys.length
+                      ? t("نتیجه", "Results")
+                      : t("ادامه", "Continue")}
+                  </button>
+                ) : (
+                  <button
+                    className="primary"
+                    disabled={!answer.trim()}
+                    onClick={() => check(id)}
+                  >
+                    {t("بررسی پاسخ", "Check")}
+                  </button>
+                )}
               </div>
             ) : (
               <>
@@ -1010,6 +1039,9 @@ export default function Page(p: Props) {
               </a>
             </article>
           );
+        const misses = x.keys
+          .map((k) => by.get(k)!)
+          .filter((q) => correct(q, x.answers[q.id]) === false);
         const qs = x.keys.map((k) => by.get(k)!),
           sum = (open: boolean, earned = false) =>
             qs.reduce(
@@ -1029,12 +1061,37 @@ export default function Page(p: Props) {
               }
             />
             <div className="center">
-              <img className="art" src={img("success-lexi")} alt="" />
+              <img
+                className="art"
+                src={misses.length ? "./art/lex0.svg" : "./art/lex8.svg"}
+                alt=""
+              />
               <h2 dir="ltr">
                 {sum(false, true)} / {sum(false)}
               </h2>
             </div>
-            {t("خودارزیابی", "Self assessment")} {sum(true, true)} / {sum(true)}
+            <div className="actions">
+              {misses.length > 0 && (
+                <button
+                  className="primary"
+                  onClick={() =>
+                    begin(misses, Math.min(misses.length, 10), true, false, 0)
+                  }
+                >
+                  {t("رفع اشتباه‌ها", "Fix mistakes")} ·{" "}
+                  {Math.min(10, misses.length)}
+                </button>
+              )}
+              <a className="pill" href="#dashboard">
+                {t("بازگشت به مسیر", "Back to path")}
+              </a>
+            </div>
+            {sum(true) > 0 && (
+              <p>
+                {t("خودارزیابی", "Self assessment")} {sum(true, true)} /{" "}
+                {sum(true)}
+              </p>
+            )}
             {qs.map((q) => (
               <article key={q.id}>
                 {chapter(q.topicId)?.en || q.topicId} • {q.stem}

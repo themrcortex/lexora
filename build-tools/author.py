@@ -293,3 +293,4 @@ for q in bank:
   q['explanationFa']=q['explanationFa'].replace('گزارش صوتی','متن').replace('آغاز فایل','آغاز متن')
 json.dump(bank,open('bank.json','w'),ensure_ascii=False,indent=1)
 print(collections.Counter(q['category'] for q in bank),len(set(q['stem'] for q in bank)))
+import runpy;runpy.run_path("build-tools/picture-bank.py")

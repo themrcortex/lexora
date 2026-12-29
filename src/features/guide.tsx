@@ -1,4 +1,4 @@
-import { Order, Feedback, Formula } from "./pieces";
+import { Formula } from "./pieces";
 import { useEffect, useState } from "react";
 import { within, library } from "../content/library";
 import { teaching } from "../content/teaching";
@@ -26,15 +26,20 @@ export function Guide({
   begin,
   motion,
 }: Props & {
-  begin: (q: Q[], n: number, p: boolean, workbook?: boolean) => void;
+  begin: (
+    q: Q[],
+    n: number,
+    p: boolean,
+    workbook?: boolean,
+    minutes?: number,
+    study?: string,
+  ) => void;
 }) {
   const [lesson, L] = useState(0),
     [size, Z] = useState(18),
     [word, W] = useState(""),
     [draft, D] = useState(""),
-    [reveal, R] = useState(false),
-    [step, I] = useState(0),
-    [reply, F] = useState("");
+    [step, I] = useState(0);
   const scope = within(s.lastPage),
     list = scope.filter(
       (a) =>
@@ -140,7 +145,17 @@ export function Guide({
       <a href="#lessons">
         ‹ {a.title} · {a.page}
       </a>
-      <h2 dir="ltr">{a.en}</h2>
+      <div className="learnTitle">
+        <img
+          src={
+            "./art/lex" +
+            (((a.lesson - 1) * 3 + Number(a.id.split("-")[2])) % 12) +
+            ".svg"
+          }
+          alt=""
+        />
+        <h2 dir="ltr">{a.en}</h2>
+      </div>
       <article dir="rtl" lang="fa">
         <b>{a.goal}</b>
         <p>{lessonText}</p>
@@ -178,8 +193,7 @@ export function Guide({
           <button
             onClick={() => {
               I((step + 5) % qs.length);
-              F("");
-              R(false);
+
               W("");
             }}
           >
@@ -209,77 +223,14 @@ export function Guide({
           ))}
         </article>
       )}
-      <article className="drill">
-        <progress
-          aria-label={t("تمرین", "Practice")}
-          value={(step % qs.length) + 1}
-          max={qs.length}
-        />
-        <h3>{t("حالا تو امتحان کن", "Your turn")}</h3>
-        {a.skill === "conversation" && (
-          <img className="art" src={img("conversation")} alt="" />
-        )}
-        <p className="example" dir="auto">
-          {q.stem}
-        </p>
-        {q.type === "order" ? (
-          <Order
-            q={q}
-            t={t}
-            value={reply}
-            onChange={(v) => {
-              F(v);
-              R(false);
-            }}
-          />
-        ) : q.options.length ? (
-          q.options.map((o) => (
-            <button
-              key={o}
-              aria-pressed={reply === o}
-              onClick={() => {
-                F(o);
-                R(true);
-              }}
-            >
-              {o}
-            </button>
-          ))
-        ) : (
-          <input
-            dir="ltr"
-            aria-label="Practice"
-            value={reply}
-            onChange={(e) => {
-              F(e.target.value);
-              R(false);
-            }}
-          />
-        )}
-        <p />
-        {(!q.options.length || q.type === "order") && !reveal && (
-          <button
-            className="primary"
-            disabled={!reply.trim() && q.type !== "open"}
-            onClick={() => R(true)}
-          >
-            {t("بررسی پاسخ", "Check")}
-          </button>
-        )}
-        {reveal && <Feedback {...{ q, t, motion, reply }} />}
-        {reveal && (
-          <button
-            className="primary"
-            onClick={() => {
-              R(false);
-              F("");
-              I(step + 1);
-            }}
-          >
-            {t("تمرین بعدی", "Next exercise")}
-          </button>
-        )}
-      </article>
+      <button
+        className="primary wide train"
+        onClick={() => begin(qs, 5, true, false, 0, a.id)}
+      >
+        {s.sessions.at(-1)?.done === 0
+          ? t("ادامهٔ جلسه", "Resume")
+          : t("شروع تمرین • ۵ سؤال", "Start practice • 5 questions")}
+      </button>
       <div className="actions">
         <button className="quiz" onClick={() => begin(qs, 5, false)}>
           {t("آزمون ۵ سؤالی", "5-question quiz")}

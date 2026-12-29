@@ -1,11 +1,12 @@
+import { existsSync } from "node:fs";
 import map from "./curriculum-map.json" with { type: "json" };
 import bank from "./bank.json" with { type: "json" };
 import assert from "node:assert/strict";
 for (const [k, n] of Object.entries({
   grammar: 180,
-  vocabulary: 150,
+  vocabulary: 168,
   reading: 150,
-  writing: 60,
+  writing: 78,
   mixed: 60,
 })) {
   const a = bank.filter((q) => q.category === k).length;
@@ -13,9 +14,16 @@ for (const [k, n] of Object.entries({
   assert.equal(a, n);
 }
 for (const k of ["id", "stem"])
-  assert.equal(new Set(bank.map((q) => q[k].trim().toLowerCase())).size, 600);
+  assert.equal(new Set(bank.map((q) => q[k].trim().toLowerCase())).size, 636);
 for (const q of bank) {
-  assert(!q.audioRef);assert(
+  assert(!q.audioRef);
+  if (q.id.startsWith("qScenePic"))
+    for (const name of q.options)
+      assert(
+        existsSync("public/art/" + name + ".svg"),
+        "missing illustration " + name,
+      );
+  assert(
     map.topics.some((t) => t.id === q.topicId) &&
       q.correctAnswer &&
       q.explanationFa &&

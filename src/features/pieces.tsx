@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import type { Q } from "../content";
 import type { Props } from ".";
@@ -33,7 +34,18 @@ export function Order({
           if (left.includes(w)) add(w);
         }}
       >
-        {value || t("واژه‌ها را به ترتیب انتخاب کن", "Select words in order")}
+        {value
+          ? used.map((w, i) => (
+              <button
+                key={i}
+                onClick={() =>
+                  onChange(used.filter((_, k) => k !== i).join(" "))
+                }
+              >
+                {w}
+              </button>
+            ))
+          : t("واژه‌ها را به ترتیب انتخاب کن", "Select words in order")}
       </div>
       {left.map((w, i) => (
         <button
@@ -95,7 +107,13 @@ export function Feedback({
     };
   }, [q, reply, motion, ok]);
   return (
-    <div className="example" role="status" ref={node}>
+    <div
+      className={
+        "example response " + (ok ? "right" : ok === false ? "wrong" : "sample")
+      }
+      role="status"
+      ref={node}
+    >
       {ok && <Celebrate motion={motion} />}
       <strong>
         {ok
@@ -104,7 +122,7 @@ export function Feedback({
             ? t("نمونه پاسخ", "Sample answer")
             : t("پاسخ درست", "Correct answer")}
       </strong>
-      　<bdi>{q.correctAnswer}</bdi>
+      　 <bdi dir="auto">{q.correctAnswer}</bdi>
       <p dir="rtl" lang="fa">
         {q.explanationFa}
       </p>
@@ -145,13 +163,23 @@ export function Celebrate({ motion }: { motion: boolean }) {
     id = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(id);
   }, [motion]);
-  return motion ? (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 12 }}
-    />
-  ) : null;
+  return motion
+    ? createPortal(
+        <canvas
+          ref={ref}
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            width: "100vw",
+            height: "100dvh",
+            inset: 0,
+            pointerEvents: "none",
+            zIndex: 12,
+          }}
+        />,
+        document.body,
+      )
+    : null;
 }
 export function Formula({ lesson, t }: { lesson: number; t: Props["t"] }) {
   const [show, S] = useState(false);

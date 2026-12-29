@@ -1,0 +1,11 @@
+
+> lexora@1.0.0 validate:content
+> node validate.mjs
+
+grammar 180
+vocabulary 168
+reading 150
+writing 78
+mixed 60
+topics 33 keys { '0': 147, '1': 141, '2': 100, '3': 95 }
+pairs over 85% token overlap (includes shared passages) 170 term: UNVERIFIED teacher review: absent

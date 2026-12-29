@@ -91,3 +91,40 @@ export function answerKey(text: string) {
     .replace(/([a-z0-9آ-ی])[.!?؟]+$/i, "$1")
     .replace(/\s+([,;:])/g, "$1");
 }
+
+// Revisit recent misses, then rotate formats before repeating a question type.
+export function practiceSet(
+  list: Q[],
+  count: number,
+  seed: number,
+  history: Map<string, { ok: boolean; time: number }>,
+) {
+  const sorted = shuffle(list, seed).sort((a, b) => {
+    const x = history.get(a.id),
+      y = history.get(b.id);
+    const rank = (z: typeof x) => (!z ? 1 : z.ok ? 2 : 0);
+    return rank(x) - rank(y) || (x?.time || 0) - (y?.time || 0);
+  });
+  const picked: Q[] = [];
+  const add = (q?: Q) => {
+    if (q && picked.length < count && !picked.includes(q)) picked.push(q);
+  };
+  sorted
+    .filter((q) => history.get(q.id)?.ok === false)
+    .slice(0, 2)
+    .forEach(add);
+  for (const kind of ["Pic", "Build"])
+    add(
+      sorted.find(
+        (q) => q.id.startsWith("qScene" + kind) && !history.get(q.id),
+      ),
+    );
+  const types = new Set(picked.map((q) => q.type));
+  for (const q of sorted)
+    if (!types.has(q.type) && q.type !== "open" && !history.get(q.id)?.ok) {
+      types.add(q.type);
+      add(q);
+    }
+  sorted.forEach(add);
+  return picked;
+}

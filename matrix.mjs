@@ -14,7 +14,7 @@ const b = await { chromium, webkit, firefox }[engine].launch(
   out = root + engine + ".jsonl";
 fs.writeFileSync(out, "");
 const routes =
-  "dashboard menu books lessons flashcards focus exams dictionary games notes mistakes analytics settings vocabulary grammar reading writing conversation workbook pronunciation results lesson/topic exam/session".split(
+  "dashboard menu books lessons flashcards focus exams pairs dictionary games notes mistakes analytics settings vocabulary grammar reading writing conversation workbook pronunciation results lesson/topic exam/session".split(
     " ",
   );
 const topics = JSON.parse(fs.readFileSync("curriculum-map.json")).topics;

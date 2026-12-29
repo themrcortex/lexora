@@ -60,7 +60,7 @@ fs.writeFileSync(
 await p.emulateMedia({ reducedMotion: "reduce" });
 await p.evaluate(fs.readFileSync("node_modules/axe-core/axe.min.js", "utf8"));
 const reports = {};
-for (const route of "dashboard menu books lessons flashcards focus exams dictionary games notes mistakes analytics settings vocabulary grammar reading writing conversation workbook pronunciation results lesson/topic:v2-1-6 exam/session".split(
+for (const route of "dashboard menu books lessons flashcards focus exams pairs dictionary games notes mistakes analytics settings vocabulary grammar reading writing conversation workbook pronunciation results lesson/topic:v2-1-6 exam/session".split(
   " ",
 )) {
   await p.goto(base + "#" + route);

@@ -9,6 +9,7 @@ import "@fontsource/vazirmatn/arabic-700.css";
 import "@fontsource/vazirmatn/arabic-900.css";
 import "@fontsource/plus-jakarta-sans/latin-700.css";
 import "./design/style.css";
+import "./design/path.css";
 const Page = React.lazy(() => import("./features"));
 function Entry() {
   const [name, N] = useState(profile);
@@ -111,14 +112,14 @@ function App({ name }: { name: string }) {
       <EyeBreak name={name} en={en} />
       <nav>
         <div className="brand" dir="ltr">
-          <img alt="" src={img("idle")} />
+          <img alt="" src="./art/lex1.svg" />
           <span>Lexora</span>
         </div>
-        {["dashboard", "lessons", "flashcards", "focus", "menu"].map(nav)}
+        {["dashboard", "lessons", "exams", "flashcards", "menu"].map(nav)}
         <aside>
           <small>{t("تمرین و مرور", "Practice")}</small>
           {[
-            "exams",
+            "focus",
             "games",
             "dictionary",
             "notes",

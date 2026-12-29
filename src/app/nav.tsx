@@ -33,7 +33,8 @@ const data: [string, string, string, Icon, string?][] = [
   ["flashcards", "فلش‌کارت", "Flashcards", Cards],
   ["focus", "تمرکز", "Focus", Timer],
   ["menu", "ابزارها", "Explore", SquaresFour, "onboarding"],
-  ["exams", "آزمون‌ها", "Exams", Exam],
+  ["exams", "تمرین و آزمون", "Practice", Exam],
+  ["pairs", "جفت واژه‌ها", "Match pairs", Cards, "flashcards"],
   ["dictionary", "فرهنگ لغت", "Dictionary", BookOpen],
   ["games", "بازی‌ها", "Games", GameController],
   ["notes", "یادداشت‌ها", "Notes", Notebook],
@@ -53,10 +54,47 @@ const data: [string, string, string, Icon, string?][] = [
 ];
 export const routes = Object.fromEntries(data.map((row) => [row[0], row]));
 export const go = (r: string) => (location.hash = r);
-export const img = (k: string) => "./clay/" + (routes[k]?.[4] || k) + ".webp";
+const art: Record<string, string> = {
+  path: "globe",
+  scholar: "lex0",
+  champion: "lex8",
+  planner: "lex9",
+  focus: "clock",
+  exams: "pencil",
+  grammar: "brush",
+  conversation: "letter",
+  vocabulary: "bag",
+  writing: "pencil",
+  workbook: "book",
+  reading: "book",
+  dictionary: "book",
+  notes: "letter",
+  games: "drum",
+  books: "lex0",
+  achievements: "gift",
+  flashcards: "bag",
+  onboarding: "globe",
+  rest: "lex2",
+  empty: "lex0",
+  pronunciation: "lex11",
+  completion: "gift",
+  errors: "heart",
+  statistics: "clock",
+  settings: "globe",
+  menu: "globe",
+  lessons: "globe",
+  pairs: "apple",
+  results: "gift",
+  analytics: "clock",
+  mistakes: "heart",
+};
+export const img = (k: string) =>
+  art[k]
+    ? "./art/" + art[k] + ".svg"
+    : "./clay/" + (routes[k]?.[4] ?? k) + ".webp";
 export const groups = [
   "books lessons grammar vocabulary reading writing conversation pronunciation workbook",
-  "flashcards exams games mistakes results",
+  "flashcards exams pairs games mistakes results",
   "dictionary notes focus analytics settings",
 ];
 export function NavLink({ k, en, r }: { k: string; en: boolean; r: string }) {
@@ -71,7 +109,7 @@ export function NavLink({ k, en, r }: { k: string; en: boolean; r: string }) {
         href={"#" + k}
       >
         <I weight="duotone" size={25} />
-        <span>{title}</span>
+        <span>{k === "exams" && !en ? "تمرین" : title}</span>
       </a>
     </Slot>
   );
